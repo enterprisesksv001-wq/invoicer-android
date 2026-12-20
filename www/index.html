@@ -369,6 +369,19 @@ nav .sub{padding:6px 12px 6px 40px;font-size:14px;color:var(--mu)}nav .sub.on{co
 .rf .wrap{overflow-x:auto}
 @media(max-width:620px){.rf{padding:8px;font-size:11.5px}.rf .hd{grid-template-columns:1fr}.rf .hd>div:first-child{border-right:0;border-bottom:1px solid #222}.rf .gr td,.rf .gr th{padding:4px 5px}.rf .gr2{font-size:10.5px}}
 .rf.cap .hd{grid-template-columns:1.4fr 1fr}.rf.cap .hd>div:first-child{border-right:1px solid #222;border-bottom:0}
+
+.swl{font-size:13px;color:var(--mu);align-self:center}.sws{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--ln);padding:0;cursor:pointer}.sw.on{box-shadow:0 0 0 3px var(--ac)}
+.swc{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;margin:0}.swc input{width:30px;height:30px;padding:0;border:0;background:none}
+/* Advance GST layouts follow the theme colour */
+.rf:not(.tally) .bx,.rf:not(.tally) .gr,.rf:not(.tally) .gr2,.rf:not(.tally) .bx2{border-color:var(--dc)}
+.rf:not(.tally) .hd>div:first-child{border-right-color:var(--dc)}.rf:not(.tally) .hd+.hd{border-top-color:var(--dc)}
+.rf:not(.tally) .gr th,.rf:not(.tally) .gr2 th{background:var(--dc);color:var(--on);border-color:var(--dc)}
+.rf:not(.tally) .gr td{border-left-color:var(--dc);border-right-color:var(--dc)}.rf:not(.tally) .gr2 td{border-color:var(--dc)}
+.rf:not(.tally) .gr .rtl td{background:var(--p16);color:var(--dc);border-color:var(--dc)}.rf:not(.tally) .gr2 .rtl td{color:var(--dc)}
+.rf:not(.tally) .lab{color:var(--dc)}.rf:not(.tally) .bx2 b{color:var(--dc)}.rf:not(.tally) .sg span{border-top-color:var(--dc)}
+.rf.tally .gr th,.rf.tally .gr2 th,.rf.tally .gr .rtl td{background:var(--p16)}.rf.tally .bn{color:var(--dc)}.rf.tally .lab{color:var(--dc)}
+.rf.tally .gr th,.rf.tally .gr2 th{border-color:#222}
 </style><script>/* qrcode-generator 1.4.4, MIT */
 //---------------------------------------------------------------------
 //
@@ -3716,7 +3729,7 @@ function docRef(i){const c=calc(i),p=party(i.party),b=db.biz,k=ty(i),T=tpl(),pai
 qt=R.reduce((x,r)=>x+(+r.qty||0),0),dsum=R.reduce((x,r)=>x+(+r.qty||0)*(+r.rateIn||0)*(+r.disc||0)/100,0),U=r=>r.qty+(r.unit?' '+esc(r.unit):''),
 title=TT[k].toUpperCase(),kv=(l,v)=>v?`<div class="kv"><b>${l}</b><span>${v}</span></div>`:'',
 tx={};R.forEach(r=>{if(r.gst>0&&r.g>.0001){const q=r.gst+'|'+(r.inc=='in'?1:0),e=tx[q]=tx[q]||{g:r.gst,inc:r.inc=='in',v:0};e.v+=r.g}});
-const trs=Object.values(tx).sort((x,y)=>x.g-y.g||x.inc-y.inc).flatMap(e=>{const sf=e.inc?' (included)':'';return c.inter?[['IGST @'+e.g+'%'+sf,e.v]]:[['CGST @'+e.g/2+'%'+sf,e.v/2],['SGST @'+e.g/2+'%'+sf,e.v/2]]});
+const trs=Object.values(tx).sort((x,y)=>x.g-y.g||x.inc-y.inc).flatMap(e=>{const sf='';return c.inter?[['IGST @'+e.g+'%'+sf,e.v]]:[['CGST @'+e.g/2+'%'+sf,e.v/2],['SGST @'+e.g/2+'%'+sf,e.v/2]]});
 const F=(cl,l,q,v)=>`<tr class="${cl}"><td></td><td class="r">${l}</td><td class="r">${q||''}</td><td></td><td class="r">${v}</td></tr>`;
 const body=R.map((r,n)=>`<tr><td class="c">${n+1}</td><td>${esc(r.d)}</td><td class="r">${U(r)}</td><td class="r">${n2(r.rateIn)}</td><td class="r">${n2((+r.qty||0)*(+r.rateIn||0))}</td></tr>`).join('');
 const foot=trs.map(x=>F('tx','<i>'+x[0]+'</i>','',m+n2(x[1]))).join('')+(dsum>.005?F('tx','<i>Discount</i>','','- '+m+n2(dsum)):'')+(Math.abs(c.rnd)>.001?F('tx','<i>Round off</i>','',(c.rnd<0?'- ':'')+m+n2(Math.abs(c.rnd))):'')+F('rtl','TOTAL',n2(qt),m+n2(c.total))+(paid?F('rc','RECEIVED AMOUNT','',m+n2(paid))+F('rc','BALANCE DUE','',m+n2(bal)):'');
@@ -3755,6 +3768,11 @@ if(!ed._d7&&!db.invoices.some(x=>x.id==ed.id)){ed._d7=1;ed.due=add7(ed.date);con
 const dt=$('#dt');if(dt)dt.addEventListener('change',()=>{if(!dt.value)return;ed.due=add7(dt.value);const u=$('#du');if(u)u.value=ed.due});
 const i=$('#ps');if(i){const on=()=>{ppN=0;ppDraw()};i.addEventListener('focus',()=>{i.select();on()});i.addEventListener('input',on);i.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==i)ppHide()},150));
 i.addEventListener('keydown',e=>{const max=ppR.length+1;if(e.key=='ArrowDown'){e.preventDefault();ppN=Math.min(max,ppN+1);ppDraw()}else if(e.key=='ArrowUp'){e.preventDefault();ppN=Math.max(0,ppN-1);ppDraw()}else if(e.key=='Enter'){e.preventDefault();ppPick(ppR.length&&ppN<ppR.length?ppN:(i.value.trim()?0:ppR.length));}else if(e.key=='Escape'||e.key=='Tab')ppHide()})}};
+
+/* ---- colour swatches next to the layout box ---- */
+const SWT=['#0e6b63','#1d4ed8','#7c3aed','#be123c','#c2410c','#15803d','#0f172a','#b8892b'];
+const vInv11=vInv;vInv=function(){const h=vInv11(),c=col().toLowerCase();
+return h.replace(/<label>Colour <input type="color"[^>]*><\/label>/,()=>`<span class="swl">Colour</span><span class="sws" role="group" aria-label="Theme colour">${SWT.map(x=>`<button type="button" class="sw${x==c?' on':''}" style="background:${x}" aria-label="Use colour ${x}" aria-pressed="${x==c}" onclick="setCol('${x}')"></button>`).join('')}<label class="swc" title="Pick any other colour"><input type="color" value="${col()}" onchange="setCol(this.value)" aria-label="Pick another colour"><span>Other</span></label></span>`)};
 
 try{const h=self.claude&&self.claude.hot;if(h&&h.snapshot)h.snapshot(()=>({view,cur,lt,ed}))}catch(e){}
 /* ---- online sync card in Settings + Team page (standalone app only) ---- */
