@@ -1,0 +1,7 @@
+{
+  "appId": "com.invoicer.billing",
+  "appName": "Invoicer",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}

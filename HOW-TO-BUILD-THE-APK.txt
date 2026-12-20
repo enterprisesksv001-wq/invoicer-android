@@ -1,0 +1,33 @@
+INVOICER FOR ANDROID - HOW TO GET THE APK FILE
+(No coding and no Android Studio needed. About 10 minutes, once.)
+
+OPTION 1 - Let GitHub build it for you (free)
+  1. Make a free account at github.com and press "New repository". Name it invoicer-android.
+     Choose "Private" if you do not want others to see it.
+  2. On the new repository page press "uploading an existing file".
+     Drag in EVERYTHING from this unzipped folder, including the hidden ".github" folder.
+     (Easiest on a computer. If the hidden folder does not drag in, turn on "show hidden files"
+     in your file manager, or use GitHub Desktop.)  Press "Commit changes".
+  3. Open the "Actions" tab. If asked, press "I understand my workflows, enable them".
+     Pick "Build Android APK" on the left, then "Run workflow".
+  4. After about 5 minutes the run turns green. Open it and download "Invoicer-APK" at the bottom.
+     Unzip it: inside is app-debug.apk.
+  5. Copy app-debug.apk to your phone and open it. Android will ask you to allow installing from
+     this source. Allow it, then install. The app is called Invoicer.
+
+OPTION 2 - Android Studio (if you already use it)
+  Install Node.js, open a terminal in this folder and run:  npm install  then  npx cap sync android
+  Open the "android" folder in Android Studio, then Build > Build APK(s).
+
+UPDATING THE APP LATER
+  Replace www/index.html with the newer one, run the workflow again, and install the new APK over
+  the old one. Your data stays, because it is stored inside the app.
+
+NOTES
+  * The APK is signed with a standard test key. That is fine for installing on your own phones and
+    your staff's phones. Publishing on the Play Store would need a release build and a developer
+    account (about 25 US dollars once).
+  * Phones keep data inside the app. Online sync and logins (Settings > Online sync) work the same
+    as in the browser version. Back up regularly.
+  * Saving a PDF, image or backup opens the Android share sheet, where you can pick WhatsApp, Drive,
+    Files, email and so on.
