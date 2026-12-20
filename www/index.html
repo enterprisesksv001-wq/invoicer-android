@@ -347,6 +347,28 @@ nav .sub{padding:6px 12px 6px 40px;font-size:14px;color:var(--mu)}nav .sub.on{co
  aside #sbs::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat}
  aside #sbs .kbd{display:none}
 }
+
+#ppk{position:fixed;z-index:60;display:none;background:var(--sf);border:1px solid var(--ln);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.2);max-height:340px;overflow:auto}
+#ppk button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:9px 12px;color:var(--ink);cursor:pointer}
+#ppk button[aria-selected=true]{background:var(--ac2);color:var(--ac)}#ppk .sub2{display:block;font-size:12px;opacity:.7}
+/* printed-GST-bill layout */
+.rf{--ink:#111;--mu:#555;--ln:#999;--sf:#fff;background:#fff;color:#111;font:13px/1.4 Arial,Helvetica,sans-serif;padding:14px;border:1px solid #ddd;border-radius:6px;overflow-x:auto}
+.rf *{box-sizing:border-box}.rf .pre{white-space:pre-line}.rf h2,.rf th{color:#111}
+.rf .tag{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}.rf .tag span{border:1px solid #999;color:#666;padding:1px 6px;font-size:11px;font-weight:400}
+.rf .bx{border:1.5px solid #222}.rf .hd{display:grid;grid-template-columns:1.4fr 1fr}.rf .hd>div{padding:8px 10px}.rf .hd>div:first-child{border-right:1px solid #222}.rf .hd+.hd{border-top:1px solid #222}
+.rf .bn{font-size:17px;font-weight:700;color:var(--dc)}.rf.tally .bn{color:#111}.rf .lab{font-size:11px;letter-spacing:.06em;color:#555;margin-bottom:3px}
+.rf .kv{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.rf table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.rf td.r,.rf th.r{text-align:right}.rf td.c{text-align:center}
+.rf .gr{border:1.5px solid #222;border-top:0}.rf .gr th{background:var(--p16,#e8e8e8);border:1px solid #222;padding:7px;font-weight:600;text-align:center}.rf.tally .gr th,.rf.tally .gr2 th,.rf.tally .gr .rtl td{background:#e8e8e8}
+.rf .gr td{padding:5px 8px;border-left:1px solid #222;border-right:1px solid #222;vertical-align:top}.rf .gr td.r{text-align:right}.rf .gr .fill td{height:170px}.rf.a5 .gr .fill td{height:90px}
+.rf .gr .tx td{padding-top:4px;padding-bottom:4px}.rf .gr .rtl td{background:var(--p16,#e8e8e8);border:1px solid #222;font-weight:700;padding:7px 8px}.rf .gr .rc td{border-top:1px solid #ccc;font-weight:600}
+.rf .gr2{border:1.5px solid #222;margin-top:10px}.rf .gr2 th{background:var(--p16,#e8e8e8);border:1px solid #222;padding:4px 6px;font-weight:600}.rf .gr2 td{border:1px solid #222;padding:4px 6px}.rf .gr2 .rtl td{font-weight:700;background:none}
+.rf .bx2{border:1.5px solid #222;border-top:0;padding:7px 10px}.rf .gr2+.bx2,.rf .wrap+.bx2{margin-top:10px;border-top:1.5px solid #222}
+.rf .sg{display:flex;justify-content:space-between;gap:24px;margin-top:46px}.rf .sg span{border-top:1px solid #444;padding-top:5px;min-width:36%;text-align:center;font-size:12px;color:#444}
+.rf.a5{max-width:148mm;margin:0 auto;font-size:11.5px}.rf.a5 .bn{font-size:15px}
+.rf .wrap{overflow-x:auto}
+@media(max-width:620px){.rf{padding:8px;font-size:11.5px}.rf .hd{grid-template-columns:1fr}.rf .hd>div:first-child{border-right:0;border-bottom:1px solid #222}.rf .gr td,.rf .gr th{padding:4px 5px}.rf .gr2{font-size:10.5px}}
+.rf.cap .hd{grid-template-columns:1.4fr 1fr}.rf.cap .hd>div:first-child{border-right:1px solid #222;border-bottom:0}
 </style><script>/* qrcode-generator 1.4.4, MIT */
 //---------------------------------------------------------------------
 //
@@ -3504,7 +3526,7 @@ function shSet(f){shFmt=f;document.querySelectorAll('.shf label').forEach(l=>l.c
 async function shBlob(){const src=shEl();if(!src)throw 0;const th=view=='inv'&&isTh(),a5=view=='inv'&&tpl()=='Advance GST (A5)';
 /* draw from a clean copy at a fixed page width, so scrolling and small screens cannot blank or crop it */
 const W=th?Math.max(src.offsetWidth,200):a5?499:733,box=document.createElement('div');box.setAttribute('data-theme','light');box.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;background:#fff;color:#000;z-index:-1;pointer-events:none';
-const el=src.cloneNode(true);el.removeAttribute('id');el.style.cssText+=';width:'+W+'px;max-width:none;margin:0;box-shadow:none;transform:none;overflow:visible';el.querySelectorAll('.noprint').forEach(x=>x.remove());const dx=el.querySelector('.dx');if(dx)dx.classList.add('cap');box.appendChild(el);document.body.appendChild(box);fixColors(el);
+const el=src.cloneNode(true);el.removeAttribute('id');el.style.cssText+=';width:'+W+'px;max-width:none;margin:0;box-shadow:none;transform:none;overflow:visible';el.querySelectorAll('.noprint').forEach(x=>x.remove());const dx=el.querySelector('.dx,.rf');if(dx)dx.classList.add('cap');box.appendChild(el);document.body.appendChild(box);fixColors(el);
 const sy=window.scrollY,sx=window.scrollX;try{return await shRender(el,th,W,a5)}finally{box.remove();window.scrollTo(sx,sy)}}
 async function shRender(el,th,W,a5){const o={backgroundColor:'#ffffff',scrollX:0,scrollY:0,onclone:d=>d.documentElement.setAttribute('data-theme','light')};
 window.scrollTo(0,0);await new Promise(r=>setTimeout(r,60));
@@ -3678,7 +3700,7 @@ ${R.map((r,n)=>`<tr><td class="c">${n+1}</td><td><b>${esc(r.d)}</b>${r.hsn?`<sma
 <div class="sm2"><div class="nl"><div class="lab">Amount in words</div><div class="wd">${words(c.total)} rupees only</div>${b.bank?`<div class="lab">Bank details</div><div class="pre">${esc(b.bank)}</div>`:''}${i.notes?`<div class="lab">Notes</div><div class="pre">${esc(i.notes)}</div>`:''}${b.terms?`<div class="lab">Terms and conditions</div><div class="pre sm">${esc(b.terms)}</div>`:''}</div>
 <table class="tt"><tr><td>Taxable value</td><td class="r">${inr(c.sub)}</td></tr>${dsum>.5?`<tr><td>Discount given</td><td class="r">${inr(dsum)}</td></tr>`:''}${taxRows(c)}${Math.abs(c.rnd)>.001?`<tr><td>Round off</td><td class="r">${inr(c.rnd)}</td></tr>`:''}<tr class="t"><td>Total</td><td class="r">${inr(c.total)}</td></tr>${paid?`<tr><td>Paid</td><td class="r">${inr(paid)}</td></tr><tr class="bd"><td>Balance due</td><td class="r">${inr(bal)}</td></tr>`:''}</table></div>
 ${full?'<div class="stamp">PAID</div>':''}<div class="sg"><span>Receiver’s signature</span><span>For ${esc(b.name)}<br>Authorised signatory</span></div><div class="ft">Thank you for your business</div></div>`}
-const vInv08=vInv0;vInv0=function(){const h=vInv08(),i=db.invoices.find(x=>x.id==cur);if(!i||!T9.includes(tpl())||isTh())return h;return h.replace(/<style>@page[\s\S]*$/,()=>docX(i))};
+const vInv08=vInv0;vInv0=function(){const h=vInv08(),i=db.invoices.find(x=>x.id==cur);if(!i||!T9.includes(tpl())||isTh())return h;return h.replace(/<style>@page[\s\S]*$/,()=>REF.includes(tpl())?docRef(i):docX(i))};
 /* ---- theme choice lives in Settings, not on every page ---- */
 (()=>{const b=document.getElementById('sbt');if(b)b.remove()})();
 function setTheme(m){const d=document.documentElement;if(m=='auto'){delete d.dataset.theme;try{localStorage.removeItem('invoicer-theme')}catch(e){}}else{d.dataset.theme=m;try{localStorage.setItem('invoicer-theme',m)}catch(e){}}render()}
@@ -3687,6 +3709,52 @@ return `<div class="card"><h3>Appearance</h3><p class="mu">Choose how the app lo
 
 /* Download PDF at the top of an invoice uses the same safe capture as Share */
 const dlPdf8=dlPdf;dlPdf=async function(){if(view!='inv')return dlPdf8();const f=shFmt;shFmt='pdf';try{await shSave()}finally{shFmt=f}};
+
+/* ---- Advance GST layouts follow the printed GST bill: rate and amount as entered, tax rows at the bottom ---- */
+const REF=['Advance GST','Advance GST (Tally)','Advance GST (A5)'];
+function docRef(i){const c=calc(i),p=party(i.party),b=db.biz,k=ty(i),T=tpl(),paid=paidOf(i),bal=c.total-paid,R=c.rows,m='₹ ',a5=T=='Advance GST (A5)',ta=T=='Advance GST (Tally)',
+qt=R.reduce((x,r)=>x+(+r.qty||0),0),dsum=R.reduce((x,r)=>x+(+r.qty||0)*(+r.rateIn||0)*(+r.disc||0)/100,0),U=r=>r.qty+(r.unit?' '+esc(r.unit):''),
+title=TT[k].toUpperCase(),kv=(l,v)=>v?`<div class="kv"><b>${l}</b><span>${v}</span></div>`:'',
+tx={};R.forEach(r=>{if(r.gst>0&&r.g>.0001){const q=r.gst+'|'+(r.inc=='in'?1:0),e=tx[q]=tx[q]||{g:r.gst,inc:r.inc=='in',v:0};e.v+=r.g}});
+const trs=Object.values(tx).sort((x,y)=>x.g-y.g||x.inc-y.inc).flatMap(e=>{const sf=e.inc?' (included)':'';return c.inter?[['IGST @'+e.g+'%'+sf,e.v]]:[['CGST @'+e.g/2+'%'+sf,e.v/2],['SGST @'+e.g/2+'%'+sf,e.v/2]]});
+const F=(cl,l,q,v)=>`<tr class="${cl}"><td></td><td class="r">${l}</td><td class="r">${q||''}</td><td></td><td class="r">${v}</td></tr>`;
+const body=R.map((r,n)=>`<tr><td class="c">${n+1}</td><td>${esc(r.d)}</td><td class="r">${U(r)}</td><td class="r">${n2(r.rateIn)}</td><td class="r">${n2((+r.qty||0)*(+r.rateIn||0))}</td></tr>`).join('');
+const foot=trs.map(x=>F('tx','<i>'+x[0]+'</i>','',m+n2(x[1]))).join('')+(dsum>.005?F('tx','<i>Discount</i>','','- '+m+n2(dsum)):'')+(Math.abs(c.rnd)>.001?F('tx','<i>Round off</i>','',(c.rnd<0?'- ':'')+m+n2(Math.abs(c.rnd))):'')+F('rtl','TOTAL',n2(qt),m+n2(c.total))+(paid?F('rc','RECEIVED AMOUNT','',m+n2(paid))+F('rc','BALANCE DUE','',m+n2(bal)):'');
+const h={};R.forEach(r=>{const q=(r.hsn||'-')+'|'+r.gst,e=h[q]=h[q]||{hsn:r.hsn||'-',g:r.gst,t:0,x:0};e.t+=r.t;e.x+=r.g});const HL=Object.values(h);
+const hs=`<table class="gr2"><tr><th rowspan="2">HSN/SAC</th><th rowspan="2">Taxable Value</th>${c.inter?'<th colspan="2">IGST</th>':'<th colspan="2">CGST</th><th colspan="2">SGST</th>'}<th rowspan="2">Total Tax Amount</th></tr><tr>${c.inter?'<th>Rate</th><th>Amount</th>':'<th>Rate</th><th>Amount</th><th>Rate</th><th>Amount</th>'}</tr>${HL.map(e=>`<tr><td class="c">${esc(e.hsn)}</td><td class="r">${n2(e.t)}</td>${c.inter?`<td class="r">${e.g}%</td><td class="r">${n2(e.x)}</td>`:`<td class="r">${e.g/2}%</td><td class="r">${n2(e.x/2)}</td><td class="r">${e.g/2}%</td><td class="r">${n2(e.x/2)}</td>`}<td class="r">${m}${n2(e.x)}</td></tr>`).join('')}<tr class="rtl"><td class="c">Total</td><td class="r">${n2(c.sub)}</td>${c.inter?`<td></td><td class="r">${n2(c.tax)}</td>`:`<td></td><td class="r">${n2(c.tax/2)}</td><td></td><td class="r">${n2(c.tax/2)}</td>`}<td class="r">${m}${n2(c.tax)}</td></tr></table>`;
+const sh=(p.addr||p.state)?`<div class="pre">${[p.addr&&esc(p.addr),p.state&&'Place of Supply: '+esc(p.state)].filter(Boolean).join('\n')}</div>`:'';
+const bt=`<b>${esc(pn(i.party))}</b>${sh}${p.gstin?`<div>GSTIN: ${esc(p.gstin)}</div>`:''}${p.phone?`<div>Mobile: ${esc(p.phone)}</div>`:''}`;
+return `<style>@page{size:${a5?'A5':'A4'};margin:10mm}</style><div class="doc rf${a5?' a5':''}${ta?' tally':''}" style="--dc:${col()};--on:${onc(col())}"><div class="tag">${title}<span>ORIGINAL FOR RECIPIENT</span></div>
+<div class="bx"><div class="hd"><div><div class="bn">${esc(b.name)}</div><div class="pre">${esc(b.addr||'')}</div><div>${[b.gstin&&'GSTIN: <b>'+esc(b.gstin)+'</b>',b.phone&&'Mobile: '+esc(b.phone)].filter(Boolean).join(' &nbsp; ')}</div>${b.pan?`<div>PAN Number: ${esc(b.pan)}</div>`:''}</div>
+<div>${kv('Invoice No.',esc(i.no))}${kv('Invoice Date',fd(i.date))}${i.due?kv('Due Date',fd(i.due)):''}${i.ewb?kv('E-way Bill No.',esc(i.ewb)):''}</div></div>
+<div class="hd"><div><div class="lab">${k=='PUR'?'SUPPLIER':'BILL TO'}</div>${bt}</div><div><div class="lab">SHIP TO</div>${bt}</div></div></div>
+<table class="gr"><tr><th>S.NO.</th><th>ITEMS</th><th>QTY.</th><th>RATE</th><th>AMOUNT</th></tr>${body}<tr class="fill"><td></td><td></td><td></td><td></td><td></td></tr>${foot}</table>
+<div class="wrap">${hs}</div>
+<div class="bx2"><b>Total Amount (in words)</b><br>${words(c.total)} Rupees only</div>
+${b.bank?`<div class="bx2"><b>Bank details</b><div class="pre">${esc(b.bank)}</div></div>`:''}${i.notes?`<div class="bx2"><b>Notes</b><div class="pre">${esc(i.notes)}</div></div>`:''}${b.terms?`<div class="bx2"><b>Terms and Conditions</b><div class="pre">${esc(b.terms)}</div></div>`:''}
+<div class="sg"><span>Receiver’s signature</span><span>For ${esc(b.name)}<br>Authorised signatory</span></div></div>`}
+
+/* ---- due date is 7 days after the billing date ---- */
+const add7=d=>{const t=new Date((d||today())+'T00:00:00');t.setDate(t.getDate()+7);const z=n=>String(n).padStart(2,'0');return t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate())};
+/* ---- search box for customers and suppliers in the invoice ---- */
+const vEdit10=vEdit;vEdit=function(){const h=vEdit10(),p=ed.party?party(ed.party):{},buy=ty(ed)=='PUR';
+return h.replace('<select id="pt">',`<input id="ps" class="psi" autocomplete="off" placeholder="${buy?'Search a supplier':'Search a customer'} by name, phone or GSTIN" aria-label="${buy?'Search supplier':'Search customer'}" value="${esc(p.name||'')}"><select id="pt" hidden>`)};
+let ppk=null,ppN=0,ppR=[];
+const ppEl=()=>{if(!ppk){ppk=document.createElement('div');ppk.id='ppk';ppk.setAttribute('role','listbox');ppk.addEventListener('mousedown',e=>e.preventDefault());ppk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ppPick(+b.dataset.n)});document.body.appendChild(ppk);addEventListener('scroll',e=>{if(!(ppk&&e.target&&ppk.contains&&ppk.contains(e.target)))ppHide()},true)}return ppk};
+function ppFind(q){q=q.trim().toLowerCase();let L=db.parties.slice();if(q){const t=q.split(/\s+/);L=L.filter(p=>{const h=((p.name||'')+' '+(p.phone||'')+' '+(p.gstin||'')+' '+(p.addr||'')).toLowerCase();return t.every(x=>h.includes(x))});L.sort((a,b)=>String((b.name||'').toLowerCase().startsWith(q)?1:0).localeCompare(String((a.name||'').toLowerCase().startsWith(q)?1:0))||(a.name||'').localeCompare(b.name||''))}else L.sort((a,b)=>(a.name||'').localeCompare(b.name||''));return L.slice(0,8)}
+function ppDraw(){const i=$('#ps');if(!i)return;const el=ppEl(),r=i.getBoundingClientRect(),q=i.value.trim(),buy=ty(ed)=='PUR';ppR=ppFind(q);
+const rows=ppR.map((p,n)=>`<button type="button" role="option" data-n="${n}" aria-selected="${n==ppN}"><span>${esc(p.name)}<span class="sub2">${[p.phone&&esc(p.phone),p.gstin&&esc(p.gstin),p.state&&esc(p.state)].filter(Boolean).join(' · ')}</span></span></button>`);
+rows.push(`<button type="button" role="option" data-n="${ppR.length}" aria-selected="${ppN==ppR.length}"><span>Walk-in ${buy?'supplier':'customer'}<span class="sub2">no party attached</span></span></button>`);
+rows.push(`<button type="button" role="option" data-n="${ppR.length+1}" aria-selected="${ppN==ppR.length+1}"><span>+ Add a new ${buy?'supplier':'customer'}</span></button>`);
+el.innerHTML=rows.join('');el.style.display='block';el.style.left=Math.max(8,Math.min(r.left,innerWidth-Math.max(r.width,280)-8))+'px';el.style.width=Math.max(r.width,280)+'px';const down=r.bottom+el.offsetHeight>innerHeight&&r.top>el.offsetHeight;el.style.top=(down?r.top-el.offsetHeight-2:r.bottom+2)+'px'}
+function ppHide(){if(ppk)ppk.style.display='none'}
+function ppPick(n){const i=$('#ps'),sel=$('#pt');if(!i||!sel)return;if(n==ppR.length+1){ppHide();const b=$('#np');if(b)b.click();return}
+const p=n<ppR.length?ppR[n]:null;sel.value=p?p.id:'';i.value=p?p.name:'';sel.dispatchEvent(new Event('change',{bubbles:true}));ppHide();i.blur()}
+const bindEdit10=bindEdit;bindEdit=function(){bindEdit10();
+if(!ed._d7&&!db.invoices.some(x=>x.id==ed.id)){ed._d7=1;ed.due=add7(ed.date);const u=$('#du');if(u)u.value=ed.due}
+const dt=$('#dt');if(dt)dt.addEventListener('change',()=>{if(!dt.value)return;ed.due=add7(dt.value);const u=$('#du');if(u)u.value=ed.due});
+const i=$('#ps');if(i){const on=()=>{ppN=0;ppDraw()};i.addEventListener('focus',()=>{i.select();on()});i.addEventListener('input',on);i.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==i)ppHide()},150));
+i.addEventListener('keydown',e=>{const max=ppR.length+1;if(e.key=='ArrowDown'){e.preventDefault();ppN=Math.min(max,ppN+1);ppDraw()}else if(e.key=='ArrowUp'){e.preventDefault();ppN=Math.max(0,ppN-1);ppDraw()}else if(e.key=='Enter'){e.preventDefault();ppPick(ppR.length&&ppN<ppR.length?ppN:(i.value.trim()?0:ppR.length));}else if(e.key=='Escape'||e.key=='Tab')ppHide()})}};
 
 try{const h=self.claude&&self.claude.hot;if(h&&h.snapshot)h.snapshot(()=>({view,cur,lt,ed}))}catch(e){}
 /* ---- online sync card in Settings + Team page (standalone app only) ---- */
