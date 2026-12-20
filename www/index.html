@@ -3504,7 +3504,7 @@ function shSet(f){shFmt=f;document.querySelectorAll('.shf label').forEach(l=>l.c
 async function shBlob(){const src=shEl();if(!src)throw 0;const th=view=='inv'&&isTh(),a5=view=='inv'&&tpl()=='Advance GST (A5)';
 /* draw from a clean copy at a fixed page width, so scrolling and small screens cannot blank or crop it */
 const W=th?Math.max(src.offsetWidth,200):a5?499:733,box=document.createElement('div');box.setAttribute('data-theme','light');box.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;background:#fff;color:#000;z-index:-1;pointer-events:none';
-const el=src.cloneNode(true);el.removeAttribute('id');el.style.cssText+=';width:'+W+'px;max-width:none;margin:0;box-shadow:none;transform:none;overflow:visible';el.querySelectorAll('.noprint').forEach(x=>x.remove());const dx=el.querySelector('.dx');if(dx)dx.classList.add('cap');box.appendChild(el);document.body.appendChild(box);
+const el=src.cloneNode(true);el.removeAttribute('id');el.style.cssText+=';width:'+W+'px;max-width:none;margin:0;box-shadow:none;transform:none;overflow:visible';el.querySelectorAll('.noprint').forEach(x=>x.remove());const dx=el.querySelector('.dx');if(dx)dx.classList.add('cap');box.appendChild(el);document.body.appendChild(box);fixColors(el);
 const sy=window.scrollY,sx=window.scrollX;try{return await shRender(el,th,W,a5)}finally{box.remove();window.scrollTo(sx,sy)}}
 async function shRender(el,th,W,a5){const o={backgroundColor:'#ffffff',scrollX:0,scrollY:0,onclone:d=>d.documentElement.setAttribute('data-theme','light')};
 window.scrollTo(0,0);await new Promise(r=>setTimeout(r,60));
@@ -3522,6 +3522,14 @@ function shInfo(){const i=db.invoices.find(x=>x.id==cur);if(!i)return{};const c=
 return{i,ph,em:p.email||'',txt:`Hello ${p.name||''},\n${TT[ty(i)]} ${i.no} dated ${fd(i.date)} from ${db.biz.name}.\nAmount: ${inr(c.total)}${ty(i)=='INV'&&c.total-paidOf(i)>.5?'\nBalance due: '+inr(c.total-paidOf(i)):''}\nThank you.`}}
 function shWa(){const s=shInfo();if(!s.i)return;window.open('https://wa.me/'+s.ph+'?text='+encodeURIComponent(s.txt),'_blank');shMsg('WhatsApp opened with the message. Use Share or Download to get the file and attach it.')}
 function shMail(){const s=shInfo();if(!s.i)return;window.open('mailto:'+encodeURIComponent(s.em)+'?subject='+encodeURIComponent(docName()+' from '+db.biz.name)+'&body='+encodeURIComponent(s.txt),'_blank');shMsg('Email opened with the message. Use Download to get the file and attach it.')}
+
+/* the PDF library cannot read modern colour functions such as color-mix, so turn them into plain rgb before drawing */
+const fcCv=document.createElement('canvas');fcCv.width=fcCv.height=1;const fcCx=fcCv.getContext('2d',{willReadFrequently:true});
+function cssRgb(v){fcCx.clearRect(0,0,1,1);fcCx.fillStyle='#000';fcCx.fillStyle=v;fcCx.fillRect(0,0,1,1);const d=fcCx.getImageData(0,0,1,1).data;return 'rgba('+d[0]+','+d[1]+','+d[2]+','+(d[3]/255).toFixed(3)+')'}
+function fixColors(root){const P=['color','background-color','border-top-color','border-right-color','border-bottom-color','border-left-color','outline-color','text-decoration-color'],G=['background-image','box-shadow','text-shadow'];
+[root,...root.querySelectorAll('*')].forEach(x=>{if(!x.style)return;const cs=getComputedStyle(x);
+P.forEach(k=>{const v=cs.getPropertyValue(k);if(v&&v.indexOf('color(')>=0)x.style.setProperty(k,cssRgb(v),'important')});
+G.forEach(k=>{const v=cs.getPropertyValue(k);if(v&&v.indexOf('color(')>=0)x.style.setProperty(k,v.replace(/color\((?:[^()]|\([^()]*\))*\)/g,m=>cssRgb(m)),'important')})})}
 /* ---- v8: organised home page, grouped menu, phone tab bar ---- */
 const IC={
 home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
@@ -3676,6 +3684,9 @@ const vInv08=vInv0;vInv0=function(){const h=vInv08(),i=db.invoices.find(x=>x.id=
 function setTheme(m){const d=document.documentElement;if(m=='auto'){delete d.dataset.theme;try{localStorage.removeItem('invoicer-theme')}catch(e){}}else{d.dataset.theme=m;try{localStorage.setItem('invoicer-theme',m)}catch(e){}}render()}
 const vSet8=vSet;vSet=function(){const m=document.documentElement.dataset.theme||'auto',o=(k,l)=>`<button class="${m==k?'pri':''}" aria-pressed="${m==k}" onclick="setTheme('${k}')">${l}</button>`;
 return `<div class="card"><h3>Appearance</h3><p class="mu">Choose how the app looks. Automatic follows your phone or computer setting.</p><div class="row" style="justify-content:flex-start;gap:8px">${o('auto','Automatic')}${o('light','Light')}${o('dark','Dark')}</div></div>`+vSet8()};
+
+/* Download PDF at the top of an invoice uses the same safe capture as Share */
+const dlPdf8=dlPdf;dlPdf=async function(){if(view!='inv')return dlPdf8();const f=shFmt;shFmt='pdf';try{await shSave()}finally{shFmt=f}};
 
 try{const h=self.claude&&self.claude.hot;if(h&&h.snapshot)h.snapshot(()=>({view,cur,lt,ed}))}catch(e){}
 /* ---- online sync card in Settings + Team page (standalone app only) ---- */
