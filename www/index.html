@@ -334,6 +334,8 @@ nav .sub{padding:6px 12px 6px 40px;font-size:14px;color:var(--mu)}nav .sub.on{co
 .sh .g2b .tot .tb{background:var(--dc);color:var(--on);border-radius:8px;padding:8px 10px;font-weight:800}
 .sh .g2b b{color:var(--dc)}
 .dx.cap .pt,.dx.cap .sm2{grid-template-columns:1.2fr 1fr}.dx.cap .dr{text-align:left}.dx.cap .dr{text-align:right}.dx.cap .dr .kv{justify-content:flex-end}.dx.cap .it{font-size:13.5px}.dx.cap .it th,.dx.cap .it td{padding:9px 10px}.dx.cap .stamp{font-size:30px}
+@media(max-width:620px){.dx:not(.cap) .hd2{display:none!important}.dx:not(.cap) .hs table{font-size:10.5px}.dx:not(.cap) .hs th,.dx:not(.cap) .hs td{padding:4px 3px!important}.dx:not(.cap) .it .hn{font-size:10px}}
+.dx .hsw{margin-top:0}
 </style><script>/* qrcode-generator 1.4.4, MIT */
 //---------------------------------------------------------------------
 //
@@ -3642,7 +3644,7 @@ const bindEdit9=bindEdit;bindEdit=function(){bindEdit9();const L=$('#ln');if(L)L
 const T9=['Classic','Modern','Minimal','Bold','Stylish','Luxury','Advance GST','Advance GST (Tally)','Billbook','Advance GST (A5)'];
 DES.splice(0,DES.length,...T9,'Thermal 3 inch','Thermal 2 inch');
 function docX(i){const c=calc(i),p=party(i.party),b=db.biz,k=ty(i),paid=paidOf(i),bal=c.total-paid,T=tpl(),R=c.rows,
-dsum=R.reduce((s,r)=>s+(+r.qty||0)*r.rate-r.t,0),full=k!='QUO'&&c.total>0&&bal<.5,
+dsum=R.reduce((s,r)=>s+(+r.qty||0)*r.rate-r.t,0),full=k!='QUO'&&c.total>0&&bal<.5,tl=T=='Advance GST (Tally)',
 kv=(l,v)=>v?`<div class="kv"><span>${l}</span><b>${v}</b></div>`:'',
 adr=[b.addr?esc(b.addr):'',b.phone?'Phone: '+esc(b.phone):'',b.email?esc(b.email):'',b.gstin?'GSTIN: <b>'+esc(b.gstin)+'</b>':'',b.pan?'PAN: '+esc(b.pan):''].filter(Boolean).join('\n');
 const partyL=k=='PUR'?'Supplier':k=='QUO'?'Quotation for':'Bill to';
@@ -3651,9 +3653,9 @@ return `<style>@page{size:${T=='Advance GST (A5)'?'A5':'A4'};margin:10mm}</style
 <div class="dr"><div class="ttl">${esc(TT[k]||'Invoice')}</div>${kv('No.',esc(i.no))}${kv('Date',fd(i.date))}${i.due?kv('Due date',fd(i.due)):''}${i.ewb?kv('E-way bill',esc(i.ewb)):''}<span class="b ${stat(i)} noprint">${stat(i)}</span></div></div>
 <div class="pt"><div class="pb"><div class="lab">${partyL}</div><b class="pnm">${esc(pn(i.party))}</b><div class="pre ad">${[p.addr&&esc(p.addr),p.phone&&'Phone: '+esc(p.phone),p.gstin&&'GSTIN: '+esc(p.gstin)].filter(Boolean).join('\n')}</div></div>
 <div class="pb"><div class="lab">Details</div>${kv('Place of supply',esc(p.state||b.state||''))}${kv('Supply type',c.inter?'Inter-state (IGST)':'Intra-state (CGST + SGST)')}${k=='INV'||k=='PUR'?kv('Payment',full?'Paid in full':paid>0?'Part paid':'Unpaid'):''}</div></div>
-<div class="wrap"><table class="it"><tr><th class="c">#</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r hd2">Disc</th><th class="r">GST</th><th class="r">Amount</th></tr>
-${R.map((r,n)=>`<tr><td class="c">${n+1}</td><td><b>${esc(r.d)}</b>${r.hsn?`<small class="hn">HSN/SAC ${esc(r.hsn)}</small>`:''}</td><td class="r">${r.qty}${r.unit?' '+esc(r.unit):''}</td><td class="r">${inr(r.rate)}</td><td class="r hd2">${r.disc?r.disc+'%':'–'}</td><td class="r">${r.gst}%<small class="hn">${inr(r.g)}</small></td><td class="r"><b>${inr(r.t+r.g)}</b></td></tr>`).join('')}</table></div>
-${hsnTbl(c)}
+<div class="wrap"><table class="it"><tr><th class="c">#</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r hd2">Disc</th>${tl?'':'<th class="r">GST</th>'}<th class="r">Amount</th></tr>
+${R.map((r,n)=>`<tr><td class="c">${n+1}</td><td><b>${esc(r.d)}</b>${r.hsn?`<small class="hn">HSN/SAC ${esc(r.hsn)}</small>`:''}</td><td class="r">${r.qty}${r.unit?' '+esc(r.unit):''}</td><td class="r">${inr(r.rate)}</td><td class="r hd2">${r.disc?r.disc+'%':'–'}</td>${tl?'':`<td class="r">${r.gst}%<small class="hn">${inr(r.g)}</small></td>`}<td class="r"><b>${inr(tl?r.t:r.t+r.g)}</b></td></tr>`).join('')}</table></div>
+<div class="wrap hsw">${hsnTbl(c)}</div>
 <div class="sm2"><div class="nl"><div class="lab">Amount in words</div><div class="wd">${words(c.total)} rupees only</div>${b.bank?`<div class="lab">Bank details</div><div class="pre">${esc(b.bank)}</div>`:''}${i.notes?`<div class="lab">Notes</div><div class="pre">${esc(i.notes)}</div>`:''}${b.terms?`<div class="lab">Terms and conditions</div><div class="pre sm">${esc(b.terms)}</div>`:''}</div>
 <table class="tt"><tr><td>Taxable value</td><td class="r">${inr(c.sub)}</td></tr>${dsum>.5?`<tr><td>Discount given</td><td class="r">${inr(dsum)}</td></tr>`:''}${taxRows(c)}${Math.abs(c.rnd)>.001?`<tr><td>Round off</td><td class="r">${inr(c.rnd)}</td></tr>`:''}<tr class="t"><td>Total</td><td class="r">${inr(c.total)}</td></tr>${paid?`<tr><td>Paid</td><td class="r">${inr(paid)}</td></tr><tr class="bd"><td>Balance due</td><td class="r">${inr(bal)}</td></tr>`:''}</table></div>
 ${full?'<div class="stamp">PAID</div>':''}<div class="sg"><span>Receiver’s signature</span><span>For ${esc(b.name)}<br>Authorised signatory</span></div><div class="ft">Thank you for your business</div></div>`}
