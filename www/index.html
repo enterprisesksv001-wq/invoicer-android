@@ -399,6 +399,7 @@ nav .sub{padding:6px 12px 6px 40px;font-size:14px;color:var(--mu)}nav .sub.on{co
 .bz-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:16px;border:2px dashed var(--ac,#0f766e);background:transparent;color:var(--ac,#0f766e);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .bz-add span{font-size:22px;line-height:1}
 aside #bs{background-image:linear-gradient(135deg,var(--ac2),var(--ac2));box-shadow:0 0 0 1.5px var(--ac) inset}
+.rf.cap{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 </style><script>/* qrcode-generator 1.4.4, MIT */
 //---------------------------------------------------------------------
 //
@@ -3556,7 +3557,9 @@ function shSet(f){shFmt=f;document.querySelectorAll('.shf label').forEach(l=>l.c
 async function shBlob(){const src=shEl();if(!src)throw 0;const th=view=='inv'&&isTh(),a5=view=='inv'&&tpl()=='Advance GST (A5)';
 /* draw from a clean copy at a fixed page width, so scrolling and small screens cannot blank or crop it */
 const W=th?Math.max(src.offsetWidth,200):a5?499:733,box=document.createElement('div');box.setAttribute('data-theme','light');box.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;background:#fff;color:#000;z-index:-1;pointer-events:none';
-const el=src.cloneNode(true);el.removeAttribute('id');el.style.cssText+=';width:'+W+'px;max-width:none;margin:0;box-shadow:none;transform:none;overflow:visible';el.querySelectorAll('.noprint').forEach(x=>x.remove());const dx=el.querySelector('.dx,.rf');if(dx)dx.classList.add('cap');box.appendChild(el);document.body.appendChild(box);fixColors(el);
+const el=src.cloneNode(true);el.removeAttribute('id');el.style.cssText+=';width:'+W+'px;max-width:none;margin:0;box-shadow:none;transform:none;overflow:visible';el.querySelectorAll('.noprint').forEach(x=>x.remove());const dx=el.querySelector('.dx,.rf');if(dx)dx.classList.add('cap');box.appendChild(el);document.body.appendChild(box);
+if(!th&&dx&&dx.classList.contains('rf')){const tg=Math.round(W*(a5?1.47:1.448))-4,fc=dx.querySelector('.fill td');let ex=tg-Math.ceil(el.getBoundingClientRect().height);if(fc&&ex>0){const hs=[...dx.querySelectorAll('.fill td')];hs.forEach(t=>t.style.height=(parseFloat(getComputedStyle(t).height)+ex/hs.length)+'px')}}
+fixColors(el);
 const sy=window.scrollY,sx=window.scrollX;try{return await shRender(el,th,W,a5)}finally{box.remove();window.scrollTo(sx,sy)}}
 async function shRender(el,th,W,a5){const o={backgroundColor:'#ffffff',scrollX:0,scrollY:0,height:Math.ceil(el.offsetHeight)+400,onclone:d=>d.documentElement.setAttribute('data-theme','light')};
 window.scrollTo(0,0);await new Promise(r=>setTimeout(r,60));
@@ -3741,7 +3744,7 @@ ${R.map((r,n)=>`<tr><td class="c">${n+1}</td><td><b>${esc(r.d)}</b>${r.hsn?`<sma
 <div class="wrap hsw">${hsnTbl(c)}</div>
 <div class="sm2"><div class="nl"><div class="lab">Amount in words</div><div class="wd">${words(c.total)} rupees only</div>${b.bank?`<div class="lab">Bank details</div><div class="pre">${esc(b.bank)}</div>`:''}${i.notes?`<div class="lab">Notes</div><div class="pre">${esc(i.notes)}</div>`:''}${b.terms?`<div class="lab">Terms and conditions</div><div class="pre sm">${esc(b.terms)}</div>`:''}</div>
 <table class="tt"><tr><td>Taxable value</td><td class="r">${inr(c.sub)}</td></tr>${dsum>.5?`<tr><td>Discount given</td><td class="r">${inr(dsum)}</td></tr>`:''}${taxRows(c)}${Math.abs(c.rnd)>.001?`<tr><td>Round off</td><td class="r">${inr(c.rnd)}</td></tr>`:''}<tr class="t"><td>Total</td><td class="r">${inr(c.total)}</td></tr>${paid?`<tr><td>Paid</td><td class="r">${inr(paid)}</td></tr><tr class="bd"><td>Balance due</td><td class="r">${inr(bal)}</td></tr>`:''}</table></div>
-${full?'<div class="stamp">PAID</div>':''}<div class="sg"><span>Receiver’s signature</span><span>For ${esc(b.name)}<br>Authorised signatory</span></div><div class="ft">Thank you for your business</div></div>`}
+${full?'<div class="stamp">PAID</div>':''}<div class="ft">Thank you for your business</div></div>`}
 const vInv08=vInv0;vInv0=function(){const h=vInv08(),i=db.invoices.find(x=>x.id==cur);if(!i||!T9.includes(tpl())||isTh())return h;return h.replace(/<style>@page[\s\S]*$/,()=>REF.includes(tpl())?docRef(i):docX(i))};
 /* ---- theme choice lives in Settings, not on every page ---- */
 (()=>{const b=document.getElementById('sbt');if(b)b.remove()})();
@@ -3774,7 +3777,7 @@ return `<style>@page{size:${a5?'A5':'A4'};margin:10mm}</style><div class="doc rf
 <div class="wrap">${hs}</div>
 <div class="bx2"><b>Total Amount (in words)</b><br>${words(c.total)} Rupees only</div>
 ${b.bank?`<div class="bx2"><b>Bank details</b><div class="pre">${esc(b.bank)}</div></div>`:''}${i.notes?`<div class="bx2"><b>Notes</b><div class="pre">${esc(i.notes)}</div></div>`:''}${b.terms?`<div class="bx2"><b>Terms and Conditions</b><div class="pre">${esc(b.terms)}</div></div>`:''}
-<div class="sg"><span>Receiver’s signature</span><span>For ${esc(b.name)}<br>Authorised signatory</span></div></div>`}
+</div>`}
 
 /* ---- due date is 7 days after the billing date ---- */
 const add7=d=>{const t=new Date((d||today())+'T00:00:00');t.setDate(t.getDate()+7);const z=n=>String(n).padStart(2,'0');return t.getFullYear()+'-'+z(t.getMonth()+1)+'-'+z(t.getDate())};
