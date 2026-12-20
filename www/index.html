@@ -3818,6 +3818,15 @@ const a=o.querySelector('.bz-add');if(a)a.onclick=()=>{close();newBiz()}}
 const s=$('#bs');['mousedown','touchstart','pointerdown','keydown'].forEach(ev=>s.addEventListener(ev,e=>{if(ev=='keydown'&&e.key!='Enter'&&e.key!=' ')return;e.preventDefault();e.stopPropagation();if(ev=='mousedown'||ev=='keydown'||ev=='touchstart')open()},true));
 s.addEventListener('click',e=>{e.preventDefault()},true);document.addEventListener('keydown',e=>{if(e.key=='Escape')close()})})();
 
+/* phone Back button: go back inside the app instead of leaving it */
+(function(){let pop=0;const goH=go,key=()=>({v:view,x:cur,lt:lt});
+try{history.replaceState(key(),'')}catch(e){}
+go=function(v,x){const w=view+'|'+cur;goH(v,x);if(!pop&&view+'|'+cur!=w){try{history.pushState(key(),'')}catch(e){}}};
+window.addEventListener('popstate',e=>{
+const bz=$('#bzs'),ms=$('#msheet'),pl=window.pal&&pal.open;
+if(bz||(ms&&!ms.hidden)||pl){if(bz)bz.remove();if(ms&&!ms.hidden)shClose();if(pl)pal.close();try{history.pushState(key(),'')}catch(_){}return}
+const s=e.state;pop=1;try{if(s&&s.v){lt=s.lt||lt;let v=s.v,x=s.x;if(v=='edit'&&!ed){v='dash';x=null}goH(v,x)}else goH('dash',null)}finally{pop=0}})})();
+
 try{const h=self.claude&&self.claude.hot;if(h&&h.snapshot)h.snapshot(()=>({view,cur,lt,ed}))}catch(e){}
 /* ---- online sync card in Settings + Team page (standalone app only) ---- */
 const SBSQL=`-- Invoicer online sync, companies and logins. Safe to run again at any time.
