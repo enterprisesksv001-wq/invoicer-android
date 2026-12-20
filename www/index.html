@@ -338,6 +338,15 @@ nav .sub{padding:6px 12px 6px 40px;font-size:14px;color:var(--mu)}nav .sub.on{co
 .dx .hsw{margin-top:0}
 .hm-k .sp{top:14px;right:14px;width:64px;height:22px;overflow:visible}
 @media(max-width:760px){.hm-k .sp{width:48px;height:18px;top:14px;right:12px}}
+@media(max-width:760px){
+ aside{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:8px 10px;padding:10px 12px}
+ aside #bs{grid-column:1;grid-row:1;width:auto;max-width:136px;min-width:0;margin:0;padding:6px 24px 6px 12px;font-size:13px;font-weight:600;border-radius:99px;background-color:var(--ac2);color:var(--ac);border:0;text-overflow:ellipsis}
+ aside h2{grid-column:2;grid-row:1;margin:0;font-size:17px;text-align:left}
+ aside .sbtm{grid-column:1/-1;grid-row:2;margin:0;display:block}
+ aside #sbs{width:100%;padding:13px 16px;font-size:15.5px;border-radius:12px;display:flex;align-items:center;gap:10px;background:var(--bg);color:var(--mu)}
+ aside #sbs::before{content:"";width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") center/contain no-repeat}
+ aside #sbs .kbd{display:none}
+}
 </style><script>/* qrcode-generator 1.4.4, MIT */
 //---------------------------------------------------------------------
 //
