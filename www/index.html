@@ -336,6 +336,8 @@ nav .sub{padding:6px 12px 6px 40px;font-size:14px;color:var(--mu)}nav .sub.on{co
 .dx.cap .pt,.dx.cap .sm2{grid-template-columns:1.2fr 1fr}.dx.cap .dr{text-align:left}.dx.cap .dr{text-align:right}.dx.cap .dr .kv{justify-content:flex-end}.dx.cap .it{font-size:13.5px}.dx.cap .it th,.dx.cap .it td{padding:9px 10px}.dx.cap .stamp{font-size:30px}
 @media(max-width:620px){.dx:not(.cap) .hd2{display:none!important}.dx:not(.cap) .hs table{font-size:10.5px}.dx:not(.cap) .hs th,.dx:not(.cap) .hs td{padding:4px 3px!important}.dx:not(.cap) .it .hn{font-size:10px}}
 .dx .hsw{margin-top:0}
+.hm-k .sp{top:14px;right:14px;width:64px;height:22px;overflow:visible}
+@media(max-width:760px){.hm-k .sp{width:48px;height:18px;top:14px;right:12px}}
 </style><script>/* qrcode-generator 1.4.4, MIT */
 //---------------------------------------------------------------------
 //
@@ -3660,6 +3662,11 @@ ${R.map((r,n)=>`<tr><td class="c">${n+1}</td><td><b>${esc(r.d)}</b>${r.hsn?`<sma
 <table class="tt"><tr><td>Taxable value</td><td class="r">${inr(c.sub)}</td></tr>${dsum>.5?`<tr><td>Discount given</td><td class="r">${inr(dsum)}</td></tr>`:''}${taxRows(c)}${Math.abs(c.rnd)>.001?`<tr><td>Round off</td><td class="r">${inr(c.rnd)}</td></tr>`:''}<tr class="t"><td>Total</td><td class="r">${inr(c.total)}</td></tr>${paid?`<tr><td>Paid</td><td class="r">${inr(paid)}</td></tr><tr class="bd"><td>Balance due</td><td class="r">${inr(bal)}</td></tr>`:''}</table></div>
 ${full?'<div class="stamp">PAID</div>':''}<div class="sg"><span>Receiver’s signature</span><span>For ${esc(b.name)}<br>Authorised signatory</span></div><div class="ft">Thank you for your business</div></div>`}
 const vInv08=vInv0;vInv0=function(){const h=vInv08(),i=db.invoices.find(x=>x.id==cur);if(!i||!T9.includes(tpl())||isTh())return h;return h.replace(/<style>@page[\s\S]*$/,()=>docX(i))};
+/* ---- theme choice lives in Settings, not on every page ---- */
+(()=>{const b=document.getElementById('sbt');if(b)b.remove()})();
+function setTheme(m){const d=document.documentElement;if(m=='auto'){delete d.dataset.theme;try{localStorage.removeItem('invoicer-theme')}catch(e){}}else{d.dataset.theme=m;try{localStorage.setItem('invoicer-theme',m)}catch(e){}}render()}
+const vSet8=vSet;vSet=function(){const m=document.documentElement.dataset.theme||'auto',o=(k,l)=>`<button class="${m==k?'pri':''}" aria-pressed="${m==k}" onclick="setTheme('${k}')">${l}</button>`;
+return `<div class="card"><h3>Appearance</h3><p class="mu">Choose how the app looks. Automatic follows your phone or computer setting.</p><div class="row" style="justify-content:flex-start;gap:8px">${o('auto','Automatic')}${o('light','Light')}${o('dark','Dark')}</div></div>`+vSet8()};
 
 try{const h=self.claude&&self.claude.hot;if(h&&h.snapshot)h.snapshot(()=>({view,cur,lt,ed}))}catch(e){}
 /* ---- online sync card in Settings + Team page (standalone app only) ---- */
