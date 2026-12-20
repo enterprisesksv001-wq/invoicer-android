@@ -249,6 +249,91 @@ nav .sub{padding:6px 12px 6px 40px;font-size:14px;color:var(--mu)}nav .sub.on{co
 .at-d summary svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.at-d summary .ico svg{width:20px;height:20px}
 .hm-k .sp{bottom:auto;top:12px;right:12px}
 @media(min-width:761px){.ln{grid-template-columns:1.5fr 1.6fr .8fr .6fr 1fr .6fr .8fr 1.15fr 1.1fr 30px}.ln .lb select{padding-left:6px;padding-right:2px}}
+/* ===== v9 invoice designs ===== */
+.dx{--ink:#1b1b1b;--mu:#667;--ln:#e2e5e9;--sf:#fff;background:#fff;color:#1b1b1b;font:14px/1.45 "Inter",system-ui,Arial,sans-serif;padding:0;border:1px solid var(--ln);border-radius:12px;overflow:hidden;position:relative;font-variant-numeric:tabular-nums}
+.dx *{box-sizing:border-box}.dx .mu,.dx small{color:var(--mu)}.dx .pre{white-space:pre-line}
+.dx>*:not(.dh){margin-left:clamp(14px,3.5vw,34px);margin-right:clamp(14px,3.5vw,34px)}
+.dx .dh{display:flex;justify-content:space-between;gap:20px;padding:clamp(16px,3.5vw,30px) clamp(14px,3.5vw,34px);flex-wrap:wrap}
+.dx .dl{min-width:0;flex:1 1 260px}.dx .bn{margin:0 0 4px;font-size:clamp(19px,3.2vw,26px);color:var(--dc);letter-spacing:-.01em;line-height:1.2}
+.dx .ad{font-size:12.5px;color:var(--mu);line-height:1.5}.dx .ad b{color:var(--ink)}
+.dx .dr{text-align:right;min-width:200px}.dx .ttl{font-size:clamp(17px,2.6vw,22px);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dc);margin-bottom:6px}
+.dx .dr .kv{display:flex;justify-content:flex-end;gap:10px;font-size:13px}.dx .dr .kv span{color:var(--mu)}
+.dx .pt{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:16px;margin-bottom:16px}
+.dx .pb{border:1px solid var(--ln);border-radius:10px;padding:12px 14px;background:linear-gradient(180deg,var(--t10),transparent 70%)}
+.dx .lab{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dc);font-weight:700;margin:10px 0 3px}.dx .pb .lab,.dx .nl>.lab:first-child{margin-top:0}
+.dx .pnm{font-size:16px}.dx .pb .kv{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:2px 0}.dx .pb .kv span{color:var(--mu)}
+.dx .it{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.dx .it th{background:var(--t14);color:var(--dc);text-transform:uppercase;font-size:11px;letter-spacing:.06em;padding:9px 10px;text-align:left;border-bottom:2px solid var(--dc)}
+.dx .it td{padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:top}.dx .it tr:nth-child(even) td{background:rgba(0,0,0,.018)}
+.dx .it .c{text-align:center;width:34px;color:var(--mu)}.dx .it .r{text-align:right;white-space:nowrap}.dx .it th.r{text-align:right}
+.dx .hn{display:block;font-size:11px;color:var(--mu);font-weight:400}
+.dx .hs{display:none;margin-top:14px}
+.dx .sm2{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:16px;align-items:start}
+.dx .wd{font-weight:600;margin-bottom:8px}.dx .sm{font-size:12px;color:var(--mu)}
+.dx .tt{width:100%;border-collapse:collapse;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:#fff}
+.dx .tt td{padding:7px 12px;border-bottom:1px solid var(--ln)}.dx .tt td.r{text-align:right}
+.dx .tt tr.t td{background:var(--dc);color:var(--on);font-size:17px;font-weight:800;padding:11px 12px;border:0}
+.dx .tt tr.bd td{font-weight:700;color:var(--dc);background:var(--t10)}
+.dx .stamp{position:absolute;right:clamp(20px,6vw,70px);top:44%;transform:rotate(-14deg);border:3px solid var(--ok,#16a34a);color:var(--ok,#16a34a);font-weight:900;font-size:30px;letter-spacing:.12em;padding:2px 16px;border-radius:8px;opacity:.28;pointer-events:none}
+.dx .sg{display:flex;justify-content:space-between;gap:24px;margin-top:46px}.dx .sg span{border-top:1px solid #999;padding-top:5px;min-width:36%;text-align:center;font-size:12.5px;color:var(--mu)}
+.dx .ft{text-align:center;font-size:12px;color:var(--mu);margin:20px auto 0;padding:12px 0 16px;border-top:1px dashed var(--ln)}
+.dx .hd2{display:none}.dx.t-Billbook .hd2,[class*="t-AdvanceGST"].dx .hd2{display:table-cell}
+/* Classic */
+.t-Classic.dx{border-top:8px solid var(--dc);border-radius:6px}
+/* Modern: colour header band and solid table header */
+.t-Modern.dx .dh{background:var(--dc);color:var(--on)}.t-Modern.dx .dh .bn,.t-Modern.dx .dh .ttl,.t-Modern.dx .dh .ad,.t-Modern.dx .dh .ad b,.t-Modern.dx .dr .kv span{color:var(--on)}.t-Modern.dx .dh .ad,.t-Modern.dx .dr .kv span{opacity:.85}
+.t-Modern.dx .it th{background:var(--dc);color:var(--on);border:0}.t-Modern.dx .it th:first-child{border-radius:8px 0 0 0}.t-Modern.dx .it th:last-child{border-radius:0 8px 0 0}
+/* Minimal */
+.t-Minimal.dx{font-family:Georgia,"Times New Roman",serif;border:0;border-radius:0;box-shadow:none;line-height:1.6}
+.t-Minimal.dx .dh{border-bottom:1px solid var(--ink)}.t-Minimal.dx .bn,.t-Minimal.dx .ttl{color:var(--ink)}.t-Minimal.dx .ttl{font-weight:400;letter-spacing:.18em}
+.t-Minimal.dx .pb{border:0;border-radius:0;background:none;border-left:3px solid var(--dc);padding:2px 12px}.t-Minimal.dx .it th{background:none;border-bottom:1px solid var(--ink);color:var(--ink)}.t-Minimal.dx .tt{border:0}.t-Minimal.dx .tt tr.t td{background:none;color:var(--dc);border-top:2px solid var(--ink);font-size:19px}
+/* Bold */
+.t-Bold.dx{border-left:14px solid var(--dc);border-radius:4px}.t-Bold.dx .bn{font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;text-transform:uppercase}.t-Bold.dx .ttl{font-size:clamp(22px,3.6vw,32px);font-weight:900}
+.t-Bold.dx .it th{background:#111;color:#fff;border:0}.t-Bold.dx .tt tr.t td{background:#111}.t-Bold.dx .pb{border-radius:0;border-left:5px solid var(--dc)}
+/* Stylish: gradient header with a soft wave */
+.t-Stylish.dx{border:0;box-shadow:0 8px 28px rgba(0,0,0,.14);border-radius:18px}
+.t-Stylish.dx .dh{background:linear-gradient(120deg,var(--dc),var(--d55));color:var(--on);position:relative;padding-bottom:44px}
+.t-Stylish.dx .dh::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:#fff;border-radius:26px 26px 0 0}
+.t-Stylish.dx .dh .bn,.t-Stylish.dx .dh .ttl,.t-Stylish.dx .dh .ad,.t-Stylish.dx .dh .ad b,.t-Stylish.dx .dr .kv span{color:var(--on)}.t-Stylish.dx .dh .ad,.t-Stylish.dx .dr .kv span{opacity:.88}
+.t-Stylish.dx .pb{border:0;background:var(--t10);border-radius:14px}.t-Stylish.dx .it th{background:none;border-bottom:2px solid var(--dc)}.t-Stylish.dx .it tr:nth-child(even) td{background:var(--t10)}
+.t-Stylish.dx .tt{border:0;box-shadow:0 2px 10px rgba(0,0,0,.08);border-radius:14px}.t-Stylish.dx .tt tr.t td{background:linear-gradient(120deg,var(--dc),var(--d55))}
+/* Luxury: dark and gold */
+.t-Luxury.dx{border:0;border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.18);--gold:#b8892b}
+.t-Luxury.dx .dh{background:#16181d;color:#f4efe4;border-bottom:4px solid var(--gold)}.t-Luxury.dx .bn{font-family:Georgia,"Times New Roman",serif;color:#f4efe4;font-weight:400;letter-spacing:.05em;text-transform:uppercase}
+.t-Luxury.dx .dh .ttl{font-family:Georgia,serif;color:var(--gold);font-weight:400;letter-spacing:.28em}.t-Luxury.dx .dh .ad,.t-Luxury.dx .dh .ad b,.t-Luxury.dx .dr .kv span{color:#cfc8b8}.t-Luxury.dx .dr .kv b{color:#f4efe4}
+.t-Luxury.dx .lab{color:var(--gold)}.t-Luxury.dx .pb{border:1px solid var(--gold);background:#fffdf8;border-radius:2px}
+.t-Luxury.dx .it th{background:#16181d;color:var(--gold);border:0}.t-Luxury.dx .it tr:nth-child(even) td{background:#fbf8f1}.t-Luxury.dx .tt{border:1px solid var(--gold);border-radius:2px}
+.t-Luxury.dx .tt tr.t td{background:#16181d;color:var(--gold);font-family:Georgia,serif}.t-Luxury.dx .tt tr.bd td{background:#fbf8f1;color:#16181d}.t-Luxury.dx .ft{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;border-top:1px solid var(--gold)}
+/* GST style layouts: bordered with a coloured header row and a HSN summary */
+[class*="t-AdvanceGST"].dx .hs,.t-Billbook.dx .hs{display:block}
+[class*="t-AdvanceGST"].dx{border:1.5px solid var(--dc);border-radius:6px;font-size:13.5px}
+[class*="t-AdvanceGST"].dx .dh{border-bottom:1.5px solid var(--dc);background:var(--t10)}
+[class*="t-AdvanceGST"].dx .it th,[class*="t-AdvanceGST"].dx .it td{border:1px solid color-mix(in srgb,var(--dc) 35%,#ccc)}[class*="t-AdvanceGST"].dx .it{border-collapse:collapse}
+[class*="t-AdvanceGST"].dx .it th{background:var(--dc);color:var(--on)}
+[class*="t-AdvanceGST"].dx .hs table{width:100%;border-collapse:collapse;font-size:12px}[class*="t-AdvanceGST"].dx .hs th,[class*="t-AdvanceGST"].dx .hs td{border:1px solid color-mix(in srgb,var(--dc) 35%,#ccc);padding:5px 8px}[class*="t-AdvanceGST"].dx .hs th{background:var(--t14);color:var(--ink)}
+.t-AdvanceGSTTally.dx{font-family:Arial,Helvetica,sans-serif}.t-AdvanceGSTTally.dx .bn,.t-AdvanceGSTTally.dx .ttl{color:var(--ink)}.t-AdvanceGSTTally.dx .dh{background:none;border-bottom:2px solid var(--ink)}.t-AdvanceGSTTally.dx .it th{background:#eee;color:var(--ink)}.t-AdvanceGSTTally.dx{border-color:var(--ink)}.t-AdvanceGSTTally.dx .tt tr.t td{background:#eee;color:var(--ink)}
+.t-AdvanceGSTA5.dx{max-width:148mm;margin:0 auto;font-size:12px}.t-AdvanceGSTA5.dx .it td,.t-AdvanceGSTA5.dx .it th{padding:4px 5px}.t-AdvanceGSTA5.dx .pt,.t-AdvanceGSTA5.dx .sm2{gap:10px}.t-AdvanceGSTA5.dx .bn{font-size:17px}
+.t-Billbook.dx{border-radius:4px}.t-Billbook.dx .dh{border-bottom:3px solid var(--dc)}.t-Billbook.dx .it th{background:var(--dc);color:var(--on);border:0}.t-Billbook.dx .it td{border:1px solid var(--ln)}.t-Billbook.dx .tt tr.t td{background:var(--t14);color:var(--dc)}
+@media(max-width:620px){.dx .pt,.dx .sm2{grid-template-columns:1fr}.dx .dr{text-align:left}.dx .dr .kv{justify-content:flex-start}.dx .it{font-size:12.5px}.dx .it th,.dx .it td{padding:7px 6px}.dx .stamp{font-size:22px}}
+@media print{.dx{box-shadow:none!important;border-radius:0}.dx .stamp{opacity:.35}}
+/* boxed GST sheets: softer, coloured, rounded */
+.sh{--bc:color-mix(in srgb,var(--dc) 38%,#c9ced4);border-radius:12px;padding:18px;font-family:"Inter",system-ui,Arial,sans-serif;border-color:var(--ln)}
+.sh .tag{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.08em;color:var(--dc);font-size:16px}.sh .tag span{border:0;background:var(--pe);color:var(--dc);border-radius:99px;padding:2px 10px;font-size:11px;letter-spacing:.04em;font-weight:600;margin:0}
+.sh .bx{border:1.5px solid var(--dc);border-radius:10px;overflow:hidden}.sh .hd>div:first-child{border-right:1px solid var(--bc)}.sh .hd+.hd{border-top:1px solid var(--bc)}
+.sh .hd:first-child{background:linear-gradient(180deg,var(--pe),#fff)}
+.sh .gr{border:1.5px solid var(--dc);border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden;margin-top:10px}
+.sh .gr th{background:var(--dc);color:var(--on);border:0;border-right:1px solid rgba(255,255,255,.25);font-weight:600;font-size:12px;letter-spacing:.04em}
+.sh .gr td{border-left:1px solid var(--bc);border-right:1px solid var(--bc)}.sh .gr td:first-child{border-left:0}.sh .gr td:last-child{border-right:0}
+.sh .gr tr:not(.fill):not(.tl):not(.rc):not(.tx) td{border-bottom:1px solid #eceff2}
+.sh .gr .tl td{background:var(--pe);border-top:1.5px solid var(--dc);border-bottom:0;color:var(--dc);font-size:14px}.sh .gr .rc td{background:#fafbfc}
+.sh .gr2{border:1px solid var(--bc);border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden;margin-top:12px}.sh .gr2 th{background:var(--pe);border:0;border-bottom:1px solid var(--bc);color:var(--dc)}.sh .gr2 td{border:0;border-top:1px solid #eceff2}
+.sh .bx2{border:1px solid var(--bc);border-top:1px solid var(--bc);border-radius:8px;margin-top:10px;background:#fcfcfd}.sh .bx2 b{color:var(--dc)}
+.sh .rule{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--dc),var(--pe))}
+.sh .band{background:var(--pe);border-radius:8px;color:var(--ink)}
+.sh .ln2{border-collapse:separate;border-spacing:0;width:100%}.sh .ln2 th{background:var(--dc);color:var(--on);padding:8px;font-size:12px;letter-spacing:.04em}.sh .ln2 td{padding:8px;border-bottom:1px solid #eceff2}.sh .ln2 .sb td{background:var(--pe);font-weight:700;color:var(--dc)}
+.sh .g2b .tot .tb{background:var(--dc);color:var(--on);border-radius:8px;padding:8px 10px;font-weight:800}
+.sh .g2b b{color:var(--dc)}
+.dx.cap .pt,.dx.cap .sm2{grid-template-columns:1.2fr 1fr}.dx.cap .dr{text-align:left}.dx.cap .dr{text-align:right}.dx.cap .dr .kv{justify-content:flex-end}.dx.cap .it{font-size:13.5px}.dx.cap .it th,.dx.cap .it td{padding:9px 10px}.dx.cap .stamp{font-size:30px}
 </style><script>/* qrcode-generator 1.4.4, MIT */
 //---------------------------------------------------------------------
 //
@@ -3406,7 +3491,7 @@ function shSet(f){shFmt=f;document.querySelectorAll('.shf label').forEach(l=>l.c
 async function shBlob(){const src=shEl();if(!src)throw 0;const th=view=='inv'&&isTh(),a5=view=='inv'&&tpl()=='Advance GST (A5)';
 /* draw from a clean copy at a fixed page width, so scrolling and small screens cannot blank or crop it */
 const W=th?Math.max(src.offsetWidth,200):a5?499:733,box=document.createElement('div');box.setAttribute('data-theme','light');box.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;background:#fff;color:#000;z-index:-1;pointer-events:none';
-const el=src.cloneNode(true);el.removeAttribute('id');el.style.cssText+=';width:'+W+'px;max-width:none;margin:0;box-shadow:none;transform:none;overflow:visible';box.appendChild(el);document.body.appendChild(box);
+const el=src.cloneNode(true);el.removeAttribute('id');el.style.cssText+=';width:'+W+'px;max-width:none;margin:0;box-shadow:none;transform:none;overflow:visible';el.querySelectorAll('.noprint').forEach(x=>x.remove());const dx=el.querySelector('.dx');if(dx)dx.classList.add('cap');box.appendChild(el);document.body.appendChild(box);
 const sy=window.scrollY,sx=window.scrollX;try{return await shRender(el,th,W,a5)}finally{box.remove();window.scrollTo(sx,sy)}}
 async function shRender(el,th,W,a5){const o={backgroundColor:'#ffffff',scrollX:0,scrollY:0,onclone:d=>d.documentElement.setAttribute('data-theme','light')};
 window.scrollTo(0,0);await new Promise(r=>setTimeout(r,60));
@@ -3553,6 +3638,26 @@ const rl=el.querySelector('[data-k=rate]');if(rl){const lb=rl.closest('label');l
 const gl=el.querySelector('[data-k=gst]');if(gl&&!el.querySelector('[data-k=inc]')){gl.closest('label').insertAdjacentHTML('afterend',`<label class="lb" title="Choose whether the price you typed already has GST inside it">Price type<select data-i="${i}" data-k="inc"><option value="ex"${inc?'':' selected'}>Excl. GST</option><option value="in"${inc?' selected':''}>Incl. GST</option></select></label>`)}
 const am=el.querySelector('.lb [id^=a]');if(am)am.closest('.lb').title='Quantity x rate, less discount, with GST '+(inc?'already inside the price':'added on top')})};
 const bindEdit9=bindEdit;bindEdit=function(){bindEdit9();const L=$('#ln');if(L)L.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.k=='inc'){lines();tot()}})};
+/* ---- v9 invoice designs (modelled on myBillBook themes) ---- */
+const T9=['Classic','Modern','Minimal','Bold','Stylish','Luxury','Advance GST','Advance GST (Tally)','Billbook','Advance GST (A5)'];
+DES.splice(0,DES.length,...T9,'Thermal 3 inch','Thermal 2 inch');
+function docX(i){const c=calc(i),p=party(i.party),b=db.biz,k=ty(i),paid=paidOf(i),bal=c.total-paid,T=tpl(),R=c.rows,
+dsum=R.reduce((s,r)=>s+(+r.qty||0)*r.rate-r.t,0),full=k!='QUO'&&c.total>0&&bal<.5,
+kv=(l,v)=>v?`<div class="kv"><span>${l}</span><b>${v}</b></div>`:'',
+adr=[b.addr?esc(b.addr):'',b.phone?'Phone: '+esc(b.phone):'',b.email?esc(b.email):'',b.gstin?'GSTIN: <b>'+esc(b.gstin)+'</b>':'',b.pan?'PAN: '+esc(b.pan):''].filter(Boolean).join('\n');
+const partyL=k=='PUR'?'Supplier':k=='QUO'?'Quotation for':'Bill to';
+return `<style>@page{size:${T=='Advance GST (A5)'?'A5':'A4'};margin:10mm}</style><div class="doc dx t-${T.replace(/\W/g,'')}" style="--dc:${col()};--on:${onc(col())}">
+<div class="dh"><div class="dl"><h2 class="bn">${esc(b.name)}</h2><div class="pre ad">${adr}</div></div>
+<div class="dr"><div class="ttl">${esc(TT[k]||'Invoice')}</div>${kv('No.',esc(i.no))}${kv('Date',fd(i.date))}${i.due?kv('Due date',fd(i.due)):''}${i.ewb?kv('E-way bill',esc(i.ewb)):''}<span class="b ${stat(i)} noprint">${stat(i)}</span></div></div>
+<div class="pt"><div class="pb"><div class="lab">${partyL}</div><b class="pnm">${esc(pn(i.party))}</b><div class="pre ad">${[p.addr&&esc(p.addr),p.phone&&'Phone: '+esc(p.phone),p.gstin&&'GSTIN: '+esc(p.gstin)].filter(Boolean).join('\n')}</div></div>
+<div class="pb"><div class="lab">Details</div>${kv('Place of supply',esc(p.state||b.state||''))}${kv('Supply type',c.inter?'Inter-state (IGST)':'Intra-state (CGST + SGST)')}${k=='INV'||k=='PUR'?kv('Payment',full?'Paid in full':paid>0?'Part paid':'Unpaid'):''}</div></div>
+<div class="wrap"><table class="it"><tr><th class="c">#</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th><th class="r hd2">Disc</th><th class="r">GST</th><th class="r">Amount</th></tr>
+${R.map((r,n)=>`<tr><td class="c">${n+1}</td><td><b>${esc(r.d)}</b>${r.hsn?`<small class="hn">HSN/SAC ${esc(r.hsn)}</small>`:''}</td><td class="r">${r.qty}${r.unit?' '+esc(r.unit):''}</td><td class="r">${inr(r.rate)}</td><td class="r hd2">${r.disc?r.disc+'%':'–'}</td><td class="r">${r.gst}%<small class="hn">${inr(r.g)}</small></td><td class="r"><b>${inr(r.t+r.g)}</b></td></tr>`).join('')}</table></div>
+${hsnTbl(c)}
+<div class="sm2"><div class="nl"><div class="lab">Amount in words</div><div class="wd">${words(c.total)} rupees only</div>${b.bank?`<div class="lab">Bank details</div><div class="pre">${esc(b.bank)}</div>`:''}${i.notes?`<div class="lab">Notes</div><div class="pre">${esc(i.notes)}</div>`:''}${b.terms?`<div class="lab">Terms and conditions</div><div class="pre sm">${esc(b.terms)}</div>`:''}</div>
+<table class="tt"><tr><td>Taxable value</td><td class="r">${inr(c.sub)}</td></tr>${dsum>.5?`<tr><td>Discount given</td><td class="r">${inr(dsum)}</td></tr>`:''}${taxRows(c)}${Math.abs(c.rnd)>.001?`<tr><td>Round off</td><td class="r">${inr(c.rnd)}</td></tr>`:''}<tr class="t"><td>Total</td><td class="r">${inr(c.total)}</td></tr>${paid?`<tr><td>Paid</td><td class="r">${inr(paid)}</td></tr><tr class="bd"><td>Balance due</td><td class="r">${inr(bal)}</td></tr>`:''}</table></div>
+${full?'<div class="stamp">PAID</div>':''}<div class="sg"><span>Receiver’s signature</span><span>For ${esc(b.name)}<br>Authorised signatory</span></div><div class="ft">Thank you for your business</div></div>`}
+const vInv08=vInv0;vInv0=function(){const h=vInv08(),i=db.invoices.find(x=>x.id==cur);if(!i||!T9.includes(tpl())||isTh())return h;return h.replace(/<style>@page[\s\S]*$/,()=>docX(i))};
 
 try{const h=self.claude&&self.claude.hot;if(h&&h.snapshot)h.snapshot(()=>({view,cur,lt,ed}))}catch(e){}
 /* ---- online sync card in Settings + Team page (standalone app only) ---- */
