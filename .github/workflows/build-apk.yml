@@ -11,13 +11,41 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+      - name: Check the project files are all here
+        run: |
+          for f in package.json package-lock.json capacitor.config.json www/index.html; do
+            test -f "$f" || { echo "MISSING FILE: $f"; exit 1; }
+          done
       - run: npm ci
-      - run: npx cap sync android
+      - name: Create the Android project
+        run: |
+          test -d android || npx cap add android
+          pip install pillow
+          python3 - <<'PY'
+          from PIL import Image,ImageDraw
+          def glyph(S,scale,bg):
+              im=Image.new('RGBA',(S,S),bg);d=ImageDraw.Draw(im);k=S*(1-scale)/2
+              x0,y0,x1,y1=k+S*scale*.18,k+S*scale*.1,S-k-S*scale*.18,S-k-S*scale*.1
+              d.rounded_rectangle((x0,y0,x1,y1),radius=S*scale*.05,fill=(255,255,255,255))
+              w=x1-x0;lh=(y1-y0)/9
+              for n,f in enumerate([0.55,1,1,1,0.7]):
+                  yy=y0+lh*(1.2+n*1.35);d.rounded_rectangle((x0+w*.12,yy,x0+w*.12+w*.76*f,yy+lh*.55),radius=lh*.25,fill=(15,118,110,255) if n==0 else (170,200,196,255))
+              d.rounded_rectangle((x0+w*.5,y1-lh*1.8,x0+w*.88,y1-lh*.8),radius=lh*.3,fill=(15,118,110,255))
+              return im
+          res='android/app/src/main/res/'
+          for dn,leg,fg in [('mdpi',48,108),('hdpi',72,162),('xhdpi',96,216),('xxhdpi',144,324),('xxxhdpi',192,432)]:
+              S=leg*4;sq=glyph(S,.82,(15,118,110,255));m=Image.new('L',(S,S),0);ImageDraw.Draw(m).rounded_rectangle((0,0,S,S),radius=S//5,fill=255);a=sq.copy();a.putalpha(m)
+              a.resize((leg,leg),Image.LANCZOS).save(res+'mipmap-%s/ic_launcher.png'%dn)
+              c=Image.new('L',(S,S),0);ImageDraw.Draw(c).ellipse((0,0,S,S),fill=255);r=sq.copy();r.putalpha(c);r.resize((leg,leg),Image.LANCZOS).save(res+'mipmap-%s/ic_launcher_round.png'%dn)
+              F=fg*4;glyph(F,.5,(0,0,0,0)).resize((fg,fg),Image.LANCZOS).save(res+'mipmap-%s/ic_launcher_foreground.png'%dn)
+          open(res+'values/ic_launcher_background.xml','w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0F766E</color>\n</resources>\n')
+          print('icons done')
+          PY
+          npx cap sync android
       - run: chmod +x android/gradlew
       - name: Build the APK
         run: ./gradlew assembleDebug --no-daemon
