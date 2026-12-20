@@ -143,6 +143,111 @@ tr.b td{font-weight:700;border-top:1px solid var(--ln)}
 .shf label:focus-within{outline:2px solid var(--ac)}
 .shf span{font-size:12px;color:var(--mu)}
 #shr .row{justify-content:flex-start}
+/* menu */
+aside{overflow-y:auto;scrollbar-width:thin}
+nav{gap:1px}
+nav .ns{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);padding:14px 12px 4px;font-weight:600}
+nav button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;font-size:14.5px}
+nav button *{pointer-events:none}
+nav button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+nav button:hover:not(.on):not(.pri){background:var(--ac2)}
+nav button.cr{justify-content:center;margin:2px 0 4px;padding:10px}nav button.cr svg{opacity:1;stroke-width:2.4}
+nav .gh{margin-top:0;font-weight:500}
+nav .gh .lb2{flex:1}nav .gh .cv{font-size:11px;opacity:.6}
+nav .sub{padding:6px 12px 6px 40px;font-size:14px;color:var(--mu)}nav .sub.on{color:var(--ac)}
+/* home */
+.hm{display:flex;flex-direction:column;gap:18px}
+.hm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.hm-head h1{margin:0;font-size:25px;letter-spacing:-.02em}.hm-sub{color:var(--mu);font-size:14px;margin-top:2px}
+.hm-seg{display:inline-flex;background:var(--sf);border:1px solid var(--ln);border-radius:11px;padding:3px;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.hm-seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font-size:13px;color:var(--mu);white-space:nowrap}
+.hm-seg button[aria-pressed=true]{background:var(--ac2);color:var(--ac);font-weight:600}
+.hm-qa{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.hm-qa button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;font-size:13px;font-weight:500;line-height:1.2;text-align:center;transition:transform .15s,box-shadow .15s,border-color .15s}
+.hm-qa button:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.hm-qa .ic{width:40px;height:40px;border-radius:11px;background:var(--ac2);color:var(--ac);display:grid;place-items:center}
+.hm-qa .pri-t .ic{background:var(--ac);color:#fff}
+.hm-qa svg,.hm-li svg,.at-r svg,.hm-k svg,.gsl svg,.tl svg,.hc .cb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hm-k4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hm-k{position:relative;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:4px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.hm-k:hover{border-color:var(--ac);box-shadow:0 6px 16px rgba(0,0,0,.07)}
+.hm-k .kl{display:flex;align-items:center;gap:6px;color:var(--mu);font-size:13px}.hm-k .kl svg{width:16px;height:16px}
+.hm-k b{font-size:23px;letter-spacing:-.02em;line-height:1.2}.hm-k small{color:var(--mu);font-size:12.5px}
+.hm-k .sp{position:absolute;right:10px;bottom:10px;width:84px;height:28px;opacity:.9}
+.hm-k2{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.hm-m{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;text-align:left;display:flex;flex-direction:column;gap:1px}
+.hm-m:hover{border-color:var(--ac)}.hm-m span{font-size:12px;color:var(--mu)}.hm-m b{font-size:15px}
+.hc{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px;margin:0}
+.hc>header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.hc>header h3{margin:0;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.hc .hx{display:flex;gap:6px;align-items:center}
+.hc .cb{padding:2px 6px;border:0}.hc .cb svg{width:18px;height:18px;transform:rotate(90deg);transition:transform .2s}
+.hc.cl .cb svg{transform:rotate(0)}.hc.cl .hbd,.hc.cl .gsb,.hc.cl .gsl{display:none}.hc.cl>header{margin-bottom:0}
+.cnt{background:var(--er);color:#fff;border-radius:99px;font-size:12px;padding:1px 8px;font-weight:600}
+.hm-cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.hm-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.hm-tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin:0 0 12px;overflow-x:auto;scrollbar-width:none}
+.hm-tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:7px 12px;color:var(--mu);font-size:13.5px;white-space:nowrap}
+.hm-tabs button[aria-selected=true]{color:var(--ac);border-bottom-color:var(--ac);font-weight:600}
+.hm-pn[hidden]{display:none}
+.hm-li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ln);border-radius:0;background:none;padding:10px 4px}
+.hm-li:last-of-type{border-bottom:0}.hm-li:hover{background:var(--ac2)}
+.ico{width:34px;height:34px;border-radius:10px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;flex:none}
+.hm-li .tx,.at-r .tx,.at-d summary .tx{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.3}
+.hm-li .tx b,.at-r .tx b,.at-d summary .tx b{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx small{color:var(--mu);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-li .rt{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-weight:600;font-size:14.5px}
+.upw{color:var(--ok)}
+.hm-tot{display:flex;justify-content:space-between;padding:10px 4px 0;border-top:2px solid var(--ln);margin-top:4px;font-size:15px}
+.at{display:flex;flex-direction:column;gap:6px}
+.at-r,.at-d summary{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:1px solid var(--ln);border-radius:10px;padding:9px 12px;cursor:pointer;list-style:none}
+.at-d summary::-webkit-details-marker{display:none}
+.at-r:hover,.at-d summary:hover{border-color:var(--ac)}
+.at-r .cv,.at-d summary .cv{width:16px;height:16px;opacity:.5;flex:none}.at-d[open] summary .cv{transform:rotate(90deg)}
+.at-r.er .ico{background:rgba(185,28,28,.12);color:var(--er)}.at-r.wa .ico{background:rgba(180,83,9,.12);color:var(--wa)}
+.at-d summary .ico{background:rgba(180,83,9,.12);color:var(--wa)}
+.at-d .card{border:0;box-shadow:none;padding:6px 0 0;margin:0}.at-d .card h3{display:none}
+.at-b .wn{margin:0}
+.ok-all{display:flex;align-items:center;gap:10px;color:var(--ok);padding:4px 0}.ok-all svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hm-gs{border-color:var(--ac)}.gsb{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;margin-bottom:12px}.gsb i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .3s}
+.gsl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.gsl button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--ln);border-radius:10px;padding:9px 12px;background:var(--sf)}
+.gsl button svg{margin-left:auto;width:16px;height:16px;opacity:.5}.gsl button:hover{border-color:var(--ac)}
+.gsl .gk{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ln);display:grid;place-items:center;font-size:12px;flex:none;color:var(--mu)}
+.gsl .dn{color:var(--mu)}.gsl .dn .gk{background:var(--ok);border-color:var(--ok);color:#fff}.gsl .dn .gk svg{width:14px;height:14px;margin:0;opacity:1;stroke-width:3}.gsl .dn span:nth-child(2){text-decoration:line-through}
+.hm-rp{display:flex;flex-wrap:wrap;gap:8px}.hm-rp button{border-radius:99px;padding:6px 12px;font-size:13px}
+.tg{margin-bottom:6px}.tg .ns{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);font-weight:600;margin:10px 0 8px}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tl button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;background:var(--sf);font-size:14px}
+.tl button:hover{border-color:var(--ac);background:var(--ac2)}.tl button svg{color:var(--ac);flex:none}
+/* phone */
+#tabbar,#msheet{display:none}
+@media(max-width:760px){
+ aside nav{display:none}
+ aside{overflow:visible}
+ #tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--sf);border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;align-items:center}
+ #tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mu);font-size:11.5px;padding:4px 0}
+ #tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ #tabbar button.on{color:var(--ac);font-weight:600}
+ #tabbar button.plus{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;margin-top:-22px;box-shadow:0 4px 12px rgba(0,0,0,.25);justify-content:center}
+ #tabbar button.plus svg{width:26px;height:26px;stroke-width:2.4}
+ #msheet:not([hidden]){display:block;position:fixed;inset:0;z-index:70}
+ #msheet .mbk{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+ #msheet .msc{position:absolute;left:0;right:0;bottom:0;max-height:86vh;background:var(--bg);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+ #msheet .mhd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--ln)}
+ #msheet .mbd{overflow:auto;padding:4px 14px 18px}
+ #msheet .tl{grid-template-columns:repeat(2,1fr)}
+ main{padding-bottom:96px}#ts{bottom:84px}
+ .hm-qa{grid-template-columns:repeat(4,1fr);gap:8px}.hm-qa button{padding:10px 2px;font-size:12px}.hm-qa .ic{width:36px;height:36px}
+ .hm-k4{grid-template-columns:1fr 1fr}.hm-k b{font-size:20px}.hm-k .sp{width:60px}
+ .hm-k2{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none}.hm-m{flex:none;min-width:130px}
+ .hm-cols{grid-template-columns:1fr}.hm-head h1{font-size:22px}
+ .hm-seg{width:100%}.hm-seg button{flex:1}
+}
+@media(max-width:1100px) and (min-width:761px){.hm-qa{grid-template-columns:repeat(4,1fr)}.hm-k4{grid-template-columns:repeat(2,1fr)}.hm-k2{grid-template-columns:repeat(3,1fr)}.hm-cols{grid-template-columns:1fr}}
+@media print{#tabbar,#msheet{display:none!important}}
+.at-d summary svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.at-d summary .ico svg{width:20px;height:20px}
+.hm-k .sp{bottom:auto;top:12px;right:12px}
 </style><script>/* qrcode-generator 1.4.4, MIT */
 //---------------------------------------------------------------------
 //
@@ -2471,6 +2576,7 @@ var qrcode = function() {
 #wlc{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 #wlc form{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:24px;width:min(480px,100%);display:flex;flex-direction:column;gap:12px}
 #wlc h2{margin:0}#wlc label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mu)}#wlc input,#wlc select,#wlc textarea{font-size:16px;padding:10px 12px}
+@media(max-width:760px){.sbp{bottom:74px}}
 </style><script>/* Invoicer online sync (Supabase REST). Plugs into the app through the same small API the app already uses for a shared database. */
 (function(){
 const CK='invoicer-sb',SK='invoicer-sb-session';
@@ -3311,6 +3417,124 @@ function shInfo(){const i=db.invoices.find(x=>x.id==cur);if(!i)return{};const c=
 return{i,ph,em:p.email||'',txt:`Hello ${p.name||''},\n${TT[ty(i)]} ${i.no} dated ${fd(i.date)} from ${db.biz.name}.\nAmount: ${inr(c.total)}${ty(i)=='INV'&&c.total-paidOf(i)>.5?'\nBalance due: '+inr(c.total-paidOf(i)):''}\nThank you.`}}
 function shWa(){const s=shInfo();if(!s.i)return;window.open('https://wa.me/'+s.ph+'?text='+encodeURIComponent(s.txt),'_blank');shMsg('WhatsApp opened with the message. Use Share or Download to get the file and attach it.')}
 function shMail(){const s=shInfo();if(!s.i)return;window.open('mailto:'+encodeURIComponent(s.em)+'?subject='+encodeURIComponent(docName()+' from '+db.biz.name)+'&body='+encodeURIComponent(s.txt),'_blank');shMsg('Email opened with the message. Use Download to get the file and attach it.')}
+/* ---- v8: organised home page, grouped menu, phone tab bar ---- */
+const IC={
+home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+pos:'<rect x="4" y="3" width="16" height="6" rx="1.5"/><rect x="4" y="12" width="16" height="9" rx="1.5"/><path d="M8 16h2M14 16h2"/>',
+receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
+truck:'<path d="M2 7h11v9H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+undo:'<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6"/>',
+repeat:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
+payin:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+payout:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',
+hourglass:'<path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/>',
+list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+parties:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5 2.2 5 5.3"/>',
+userplus:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M19 8v6M16 11h6"/>',
+items:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+boxplus:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M12 9v6M9 12h6"/>',
+cash:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+expense:'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+reports:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+gst:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 16l6-6"/><path d="M9.5 10h.01M14.5 16h.01"/>',
+log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+team:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><circle cx="12" cy="10" r="2.5"/><path d="M8 16c.8-2 2.4-3 4-3s3.2 1 4 3"/>',
+clients:'<path d="M4 21V5l8-2v18M12 9h8v12M4 21h16"/><path d="M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01"/>',
+settings:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',
+bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/>',
+box:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+save:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'};
+const svg=(k,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${c?' class="'+c+'"':''}>${IC[k]||IC.box}</svg>`;
+/* where each menu entry lives, and which icon it uses */
+const SECOF={dash:'Overview',pos:'Overview',g:'Billing',parties:'Business',items:'Business',cash:'Business',exp:'Business',rpts:'Insights',reports:'Insights',log:'Insights',team:'Admin',clients:'Admin',settings:'Admin'};
+const ICOF={dash:'home',pos:'pos',s:'receipt',p:'bag',parties:'parties',items:'items',cash:'cash',exp:'expense',rpts:'reports',reports:'gst',log:'log',team:'team',clients:'clients',settings:'settings'};
+const SUBIC={INV:'receipt',QUO:'doc',PRO:'doc',DC:'truck',CN:'undo',rec:'repeat',in:'payin',out:'payout',age:'hourglass',PUR:'bag',PO:'list',DN:'undo'};
+const LBL={dash:'Home'};
+NAVI.splice(0,NAVI.length,...[['dash','Home'],['pos','POS billing'],NAVI.find(x=>x[2]=='s'),NAVI.find(x=>x[2]=='p'),['parties','Parties'],['items','Items'],['cash','Cash and bank'],['exp','Expenses'],['rpts','Reports'],['reports','GST reports'],['log','Activity log'],['settings','Settings']]);
+G.s=true;G.p=false;
+const subAct=(v,t)=>v=='pay'?`pd='${t}';psq='';pmd='All';go('pay')`:t?`lt='${t}';go('${v}')`:`go('${v}')`;
+buildNav=function(){const n=document.querySelector('nav');let sec='',h='<button class="pri cr" id="crt">'+svg('plus')+'<span>Create</span></button>';
+NAVI.forEach(x=>{const k=x[0]=='g'?'g':x[0],s=SECOF[k]||'Business';if(s!==sec){sec=s;h+=`<div class="ns">${s}</div>`}
+if(x[0]=='g'){const o=!!G[x[2]];h+=`<button class="gh" data-g="${x[2]}" aria-expanded="${o}">${svg(ICOF[x[2]])}<span class="lb2">${x[1]}</span><span class="cv">${o?'▾':'▸'}</span></button>`+x[3].map(([v,l,t])=>`<button class="sub${o?'':' hid'}" data-v="${v}"${v=='pay'?` data-d="${t}"`:t?` data-t="${t}"`:''}><span class="lb2">${l}</span></button>`).join('')}
+else h+=`<button data-v="${x[0]}">${svg(ICOF[x[0]])}<span class="lb2">${x[1]}</span></button>`});
+n.innerHTML=h;$('#crt').onclick=createMenu};
+buildNav();
+/* every module as a tile list, used by the Home page and the phone "More" screen */
+function tiles(){const out=[];let sec='';NAVI.forEach(x=>{const s=SECOF[x[0]=='g'?'g':x[0]]||'Business';
+if(x[0]=='g')x[3].forEach(([v,l,t])=>out.push({s:x[1],l,i:SUBIC[t]||SUBIC[v]||'receipt',a:subAct(v,t)}));
+else out.push({s,l:x[1],i:ICOF[x[0]],a:`go('${x[0]}')`})});return out}
+function tileGrid(){const T=tiles(),S=[];T.forEach(t=>{let g=S.find(x=>x.s==t.s);if(!g)S.push(g={s:t.s,L:[]});g.L.push(t)});
+return S.map(g=>`<div class="tg"><div class="ns">${esc(g.s)}</div><div class="tl">${g.L.map(t=>`<button onclick="${t.a};shClose()">${svg(t.i)}<span>${esc(t.l)}</span></button>`).join('')}</div></div>`).join('')}
+/* ---- phone: bottom tab bar and More screen ---- */
+document.body.insertAdjacentHTML('beforeend',`<div id="tabbar" role="navigation" aria-label="Main"><button data-t="dash" onclick="tb('dash')">${svg('home')}<span>Home</span></button><button data-t="inv" onclick="tb('inv')">${svg('receipt')}<span>Sales</span></button><button class="plus" onclick="tb('new')" aria-label="Create">${svg('plus')}</button><button data-t="parties" onclick="tb('parties')">${svg('parties')}<span>Parties</span></button><button data-t="more" onclick="tb('more')">${svg('box')}<span>More</span></button></div><div id="msheet" hidden><div class="mbk" onclick="shClose()"></div><div class="msc" role="dialog" aria-label="All features"><div class="mhd"><b>All features</b><button class="ghost" onclick="shClose()">Close</button></div><div class="mbd" id="mbd"></div></div></div>`);
+function tb(k){if(k=='dash')go('dash');else if(k=='inv'){lt='INV';go('invoices')}else if(k=='parties')go('parties');else if(k=='new')createMenu();else shOpen()}
+function shOpen(){$('#mbd').innerHTML=tileGrid();$('#msheet').hidden=false;document.body.classList.add('shopen')}
+function shClose(){const s=$('#msheet');if(s){s.hidden=true;document.body.classList.remove('shopen')}}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')shClose()});
+function tabSync(){const v=view,m=v=='dash'?'dash':['invoices','edit','inv'].includes(v)&&['INV','QUO','PRO','DC','CN'].includes(lt)?'inv':v=='parties'||v=='led'?'parties':'more';document.querySelectorAll('#tabbar button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==m))}
+const go8=go;go=function(v,x){go8(v,x);shClose();tabSync()};const render8=render;render=function(){render8();tabSync()};
+/* ---- Home page ---- */
+const HT={ins:'trend',act:'inv'},hcS=()=>{let o={};try{o=JSON.parse(localStorage.getItem('invoicer-hm-c')||'{}')}catch(e){}return Object.assign({all:true},o)};
+function hmCol(id,b){const s=hcS();s[id]=!s[id];try{localStorage.setItem('invoicer-hm-c',JSON.stringify(s))}catch(e){}b.closest('.hc').classList.toggle('cl',!!s[id]);b.setAttribute('aria-expanded',String(!s[id]))}
+const hc=(id,title,body,extra)=>{const c=!!hcS()[id];return `<section class="hc${c?' cl':''}"><header><h3>${title}</h3><div class="hx">${extra||''}<button class="ghost cb" aria-expanded="${!c}" aria-label="Show or hide this section" onclick="hmCol('${id}',this)">${svg('chev')}</button></div></header><div class="hbd">${body}</div></section>`};
+function hmTab(g,k,b){const box=b.closest('.hc');box.querySelectorAll('.hm-tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));box.querySelectorAll('.hm-pn').forEach(p=>p.hidden=p.dataset.k!=k);HT[g]=k}
+const tabs=(g,L,body)=>`<div class="hm-tabs" role="tablist">${L.map(([k,l])=>`<button role="tab" aria-selected="${HT[g]==k}" onclick="hmTab('${g}','${k}',this)">${l}</button>`).join('')}</div>`+L.map(([k])=>`<div class="hm-pn" data-k="${k}" role="tabpanel" ${HT[g]==k?'':'hidden'}>${body[k]}</div>`).join('');
+const spark=(v,c)=>{const mx=Math.max(...v,1),mn=Math.min(...v,0),r=mx-mn||1,p=v.map((y,i)=>[i/(v.length-1)*100,26-(y-mn)/r*24]);return `<svg class="sp" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="M${p.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join(' L')}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
+function topItems(S){const m={};S.inv.forEach(x=>x.c.rows.forEach((r,n)=>{const l=x.i.lines[n]||{},k=l.item||l.d||'Item';m[k]=m[k]||{n:l.d||'Item',v:0,q:0};m[k].v+=+r.t||0;m[k].q+=+r.qty||0}));
+const L=Object.values(m).sort((a,b)=>b.v-a.v).slice(0,6),mx=L.length?L[0].v:1;return L.length?L.map(r=>`<div class="hb"><span>${esc(r.n)}</span><b>${inr(r.v)}</b><div class="bt"><i style="width:${Math.max(2,r.v/mx*100).toFixed(1)}%"></i></div><div class="mu" style="grid-column:1/3;font-size:12px">${n2(r.q)} sold</div></div>`).join(''):'<div class="em">No sales in this period.</div>'}
+const hmL=(ic,t,s,r,a)=>`<button class="hm-li" onclick="${a}"><span class="ico">${svg(ic)}</span><span class="tx"><b>${t}</b><small>${s}</small></span><span class="rt">${r}</span></button>`;
+function allPays(){const o=[];db.invoices.forEach(i=>(i.pay||[]).forEach(p=>o.push({d:p.date,a:+p.amt||0,m:p.mode||'',no:i.no,p:i.party,k:ty(i),id:i.id})));return o.sort((a,b)=>a.d<b.d?1:-1)}
+function gsItems(){const bk=(typeof lsGet=='function')?lsGet(bkKey()):'';return[['Add your business details',!!(db.biz.gstin||db.biz.addr),"editB()"],['Add your first customer',db.parties.length>0,"go('parties')"],['Add your first item',db.items.length>0,"go('items')"],['Create your first invoice',db.invoices.some(i=>ty(i)=='INV'),"newInv('INV')"],['Save a backup file',!!bk,"bkFile()"]]}
+function hmGS(){let off=false;try{off=!!localStorage.getItem('invoicer-gs-off-'+B.cur)}catch(e){}const L=gsItems(),n=L.filter(x=>x[1]).length;if(off||n==L.length)return'';
+return `<section class="hc hm-gs"><header><h3>Get started <span class="mu">${n} of ${L.length} done</span></h3><div class="hx"><button class="ghost" onclick="try{localStorage.setItem('invoicer-gs-off-'+B.cur,'1')}catch(e){};render()">Hide</button></div></header><div class="gsb"><i style="width:${n/L.length*100}%"></i></div><div class="gsl">${L.map(([t,d,a],i)=>`<button class="${d?'dn':''}" onclick="${a}"><span class="gk">${d?svg('check'):i+1}</span><span>${t}</span>${d?'':svg('chev')}</button>`).join('')}</div></section>`}
+vDash=function(){const[a,b]=prng(),S=stats(a,b),pr=prior(a,b),Pv=pr?stats(pr[0],pr[1]):null,t=today(),inv=db.invoices.filter(i=>ty(i)=='INV'),pur=db.invoices.filter(i=>ty(i)=='PUR'),
+open=inv.filter(i=>bal0(i)>.5),od=open.filter(i=>i.due&&i.due<t),pOpen=pur.filter(i=>bal0(i)>.5),pOd=pOpen.filter(i=>i.due&&i.due<t),low=db.items.filter(p=>tr(p)&&stk(p)<=(+p.min||0)),
+PL=plCalc(a,b),rl=remList(),bn=bkBanner(),cash=sumBy(AC(),x=>acctBal(x.id)),hr=new Date().getHours(),nm=(me.name||'').split(' ')[0],
+PLb=[['month','This month'],['last30','Last 30 days'],['quarter','This quarter'],['fy','This year'],['all','All time']];
+const M6=monthsBack(6).map(m=>stats(m+'-01',m+'-31')),sSales=M6.map(x=>x.sales),sProf=M6.map(x=>x.profit);
+const kc=(l,ic,v,s,f,c,sp)=>`<button class="hm-k" onclick="${f}"><span class="kl">${svg(ic)}${l}</span><b class="${c||''}">${v}</b>${s||''}${sp||''}</button>`;
+const mini=(l,v,f,c)=>`<button class="hm-m" onclick="${f}"><span>${l}</span><b class="${c||''}">${v}</b></button>`;
+/* needs attention */
+const A=[];const ar=(k,ic,txt,sub,a)=>A.push(`<button class="at-r ${k}" onclick="${a}"><span class="ico">${svg(ic)}</span><span class="tx"><b>${txt}</b><small>${sub}</small></span>${svg('chev','cv')}</button>`);
+if(od.length)ar('er','alert',`${od.length} overdue invoice${od.length==1?'':'s'}`,`${inr(sumBy(od,bal0))} is past its due date`,"go('age')");
+if(pOd.length)ar('wa','alert',`${pOd.length} purchase bill${pOd.length==1?'':'s'} past due`,`${inr(sumBy(pOd,bal0))} to pay`,"lt='PUR';go('invoices')");
+if(low.length)ar('wa','items',`${low.length} item${low.length==1?'':'s'} low on stock`,esc(low.slice(0,3).map(p=>p.name).join(', '))+(low.length>3?' and more':''),"iq='low';isq='';go('items')");
+if(PL.unk>0)ar('wa','trend','Profit is an estimate',`${inr(PL.unk)} of sales has no purchase price. Tap to add it`,"costFix()");
+const remRow=rl.length?`<details class="at-d"><summary><span class="ico">${svg('bell')}</span><span class="tx"><b>${rl.length} customer${rl.length==1?'':'s'} to remind</b><small>Late by 3 or more days. Send a WhatsApp message</small></span>${svg('chev','cv')}</summary>${remCard()}</details>`:'';
+const attn=A.join('')+remRow+(bn?`<div class="at-b">${bn}</div>`:'');const cnt=A.length+(rl.length?1:0)+(bn?1:0);
+const attC=cnt?hc('at',`Needs your attention <span class="cnt">${cnt}</span>`,`<div class="at">${attn}</div>`):hc('at','Needs your attention',`<div class="ok-all">${svg('check')}<span>You are all caught up. Nothing is overdue or low on stock.</span></div>`);
+/* insights and activity */
+const insT=tabs('ins',[['trend','Last 6 months'],['cust','Top customers'],['item','Top items'],['age','Receivables']],{trend:chart6(),cust:topCust(S),item:topItems(S),age:ageBar()});
+const recent=(L)=>L.length?L.slice().sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:0).slice(0,6).map(i=>hmL(ty(i)=='PUR'?'bag':'receipt',esc(i.no||'No number'),`${esc(pn(i.party))} · ${fd(i.date)}`,`${inr(calc(i).total)}<span class="b ${stat(i)}">${stat(i)}</span>`,`go('inv','${sid(i.id)}')`)).join(''):'<div class="em">Nothing here yet.</div>';
+const pays=allPays().slice(0,6),payL=pays.length?pays.map(p=>hmL(p.k=='PUR'?'payout':'payin',`${p.k=='PUR'?'Paid to':'Received from'} ${esc(pn(p.p))}`,`${fd(p.d)} · ${esc(p.m)} · ${esc(p.no||'')}`,`<span class="${p.k=='PUR'?'dnw':'upw'}">${p.k=='PUR'?'-':'+'}${inr(p.a)}</span>`,`go('inv','${sid(p.id)}')`)).join(''):'<div class="em">No payments yet.</div>';
+const exL=EX().slice().sort((x,y)=>x.date<y.date?1:-1).slice(0,6),exH=exL.length?exL.map(e=>hmL('expense',esc(e.cat||'Expense'),`${fd(e.date)}${e.note?' · '+esc(e.note):''}`,inr(+e.amt||0),`expDlg('${sid(e.id)}')`)).join(''):'<div class="em">No expenses yet.</div>';
+const actT=tabs('act',[['inv','Sales'],['pur','Purchases'],['pay','Payments'],['exp','Expenses']],{inv:recent(inv),pur:recent(pur),pay:payL,exp:exH});
+const acc=AC().map(x=>`<button class="hm-li" onclick="go('acct','${sid(x.id)}')"><span class="ico">${svg('cash')}</span><span class="tx"><b>${esc(x.name)}</b></span><span class="rt ${acctBal(x.id)<0?'dnw':''}">${inr(acctBal(x.id))}</span></button>`).join('');
+const cashH=`${acc}<div class="hm-tot"><span>Total</span><b class="${cash<0?'dnw':''}">${inr(cash)}</b></div><div class="row" style="justify-content:flex-start;margin-top:8px"><button onclick="go('cash')">Open cash and bank</button></div>`;
+const lowH=low.length?hc('low',`Low stock <span class="cnt">${low.length}</span>`,lowList(low)):'';
+const QA=[['New invoice','receipt',"newInv('INV')",1],['Purchase bill','bag',"newInv('PUR')"],['Quotation','doc',"newInv('QUO')"],['Payment in','payin',"payNew('in')"],['Payment out','payout',"payNew('out')"],['Expense','expense',"expDlg()"],['Add customer','userplus',"editP('')"],['Add item','boxplus',"editI('')"]];
+return `<div class="hm"><div class="hm-head"><div><h1>${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}${nm?', '+esc(nm):''}</h1><div class="hm-sub">${esc(db.biz.name)} · ${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</div></div>
+<div class="hm-seg" role="group" aria-label="Period">${PLb.map(([k,l])=>`<button aria-pressed="${per==k}" onclick="setPer('${k}')">${l}</button>`).join('')}</div></div>
+${hmGS()}
+<div class="hm-qa" aria-label="Quick actions">${QA.map(([l,ic,f,p])=>`<button class="${p?'pri-t':''}" onclick="${f}"><span class="ic">${svg(ic)}</span><span>${l}</span></button>`).join('')}</div>
+<div class="hm-k4">${kc('Sales','receipt',inr(S.sales),(Pv?dlt(S.sales,Pv.sales):'')||`<small>${S.inv.length} invoice${S.inv.length==1?'':'s'}</small>`,"lt='INV';q='';sf='All';go('invoices')",'',spark(sSales,'var(--ac)'))}
+${kc('Net profit','trend',inr(S.profit),`<small>${S.st>0?Math.round(S.profit/S.st*100)+'% margin before GST':'No sales in this period'}</small>`,"rid='pnl';go('rpt')",S.profit<0?'dnw':'',spark(sProf,S.profit<0?'var(--er)':'var(--ok)'))}
+${kc('To collect','payin',inr(sumBy(open,bal0)),`<small>${open.length} unpaid${od.length?', <span class="dnw">'+od.length+' overdue</span>':''}</small>`,"go('age')")}
+${kc('To pay','payout',inr(sumBy(pOpen,bal0)),`<small>${pOpen.length} unpaid purchase bill${pOpen.length==1?'':'s'}</small>`,"lt='PUR';go('invoices')")}</div>
+<div class="hm-k2">${mini('Purchases',inr(sumBy(S.pur,x=>x.c.total)),"lt='PUR';go('invoices')")}${mini('Expenses',inr(S.et),"go('exp')")}${mini('GST payable',inr(S.out-S.inp),"go('reports')")}${mini('Cash and bank',inr(cash),"go('cash')",cash<0?'dnw':'')}${mini('Stock alerts',low.length,"iq='low';isq='';go('items')",low.length?'dnw':'')}</div>
+${attC}
+<div class="hm-cols"><div class="hm-col">${hc('ins','Insights',insT)}${hc('act','Recent activity',actT)}</div>
+<div class="hm-col">${hc('cash','Cash and bank',cashH)}${lowH}${hc('rep','Reports',`<div class="hm-rp">${[['Profit and loss','pnl'],['Day book','daybook'],['Sales','sales'],['Stock','stock'],['Party outstanding','partyout'],['Balance sheet','bs']].map(([l,k])=>`<button onclick="rid='${k}';go('rpt')">${l}</button>`).join('')}<button onclick="go('reports')">GST reports</button><button onclick="go('rpts')">All reports</button></div>`)}</div></div>
+${hc('all','All features',tileGrid())}</div>`};
+tabSync();
 
 try{const h=self.claude&&self.claude.hot;if(h&&h.snapshot)h.snapshot(()=>({view,cur,lt,ed}))}catch(e){}
 /* ---- online sync card in Settings + Team page (standalone app only) ---- */
