@@ -248,6 +248,7 @@ nav .sub{padding:6px 12px 6px 40px;font-size:14px;color:var(--mu)}nav .sub.on{co
 @media print{#tabbar,#msheet{display:none!important}}
 .at-d summary svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.at-d summary .ico svg{width:20px;height:20px}
 .hm-k .sp{bottom:auto;top:12px;right:12px}
+@media(min-width:761px){.ln{grid-template-columns:1.5fr 1.6fr .8fr .6fr 1fr .6fr .8fr 1.15fr 1.1fr 30px}.ln .lb select{padding-left:6px;padding-right:2px}}
 </style><script>/* qrcode-generator 1.4.4, MIT */
 //---------------------------------------------------------------------
 //
@@ -3402,10 +3403,16 @@ return h+`<div class="card noprint" id="shr"><h3>Share this ${esc((TT[ty(i)]||'d
 <div class="shf" role="radiogroup" aria-label="File type"><label class="${shFmt=='pdf'?'on':''}"><input type="radio" name="shf" value="pdf" ${shFmt=='pdf'?'checked':''} onchange="shSet('pdf')"><b>PDF</b><span>Best for email and printing</span></label><label class="${shFmt=='png'?'on':''}"><input type="radio" name="shf" value="png" ${shFmt=='png'?'checked':''} onchange="shSet('png')"><b>Image</b><span>PNG picture, easy on WhatsApp</span></label></div>
 <div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="pri" onclick="shGo()">Share</button><button onclick="shSave()">Download</button><button onclick="shWa()">WhatsApp message</button><button onclick="shMail()">Email</button></div><div class="mu" id="shn" style="margin-top:8px;font-size:13px"></div></div>`};
 function shSet(f){shFmt=f;document.querySelectorAll('.shf label').forEach(l=>l.classList.toggle('on',l.querySelector('input').value==f))}
-async function shBlob(){const el=shEl();if(!el)throw 0;const th=view=='inv'&&isTh(),o={backgroundColor:'#ffffff',onclone:d=>d.documentElement.setAttribute('data-theme','light')};
+async function shBlob(){const src=shEl();if(!src)throw 0;const th=view=='inv'&&isTh(),a5=view=='inv'&&tpl()=='Advance GST (A5)';
+/* draw from a clean copy at a fixed page width, so scrolling and small screens cannot blank or crop it */
+const W=th?Math.max(src.offsetWidth,200):a5?499:733,box=document.createElement('div');box.setAttribute('data-theme','light');box.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;background:#fff;color:#000;z-index:-1;pointer-events:none';
+const el=src.cloneNode(true);el.removeAttribute('id');el.style.cssText+=';width:'+W+'px;max-width:none;margin:0;box-shadow:none;transform:none;overflow:visible';box.appendChild(el);document.body.appendChild(box);
+const sy=window.scrollY,sx=window.scrollX;try{return await shRender(el,th,W,a5)}finally{box.remove();window.scrollTo(sx,sy)}}
+async function shRender(el,th,W,a5){const o={backgroundColor:'#ffffff',scrollX:0,scrollY:0,onclone:d=>d.documentElement.setAttribute('data-theme','light')};
+window.scrollTo(0,0);await new Promise(r=>setTimeout(r,60));
 if(shFmt=='png'){const c=await html2pdf().set({html2canvas:{...o,scale:2}}).from(el).toCanvas().get('canvas');return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(0),'image/png'))}
 const w=tpl()=='Thermal 2 inch'?58:80;
-return await html2pdf().set({margin:th?[2,2,2,2]:8,image:{type:'jpeg',quality:.95},html2canvas:{...o,scale:th?3:2},jsPDF:{unit:'mm',format:th?[w,Math.ceil(el.offsetHeight*25.4/96)+8]:(view=='inv'&&tpl()=='Advance GST (A5)'?'a5':'a4'),orientation:'portrait'}}).from(el).outputPdf('blob')}
+return await html2pdf().set({margin:th?[2,2,2,2]:8,image:{type:'jpeg',quality:.95},html2canvas:{...o,scale:th?3:2},jsPDF:{unit:'mm',format:th?[w,Math.ceil(el.offsetHeight*25.4/96)+8]:(a5?'a5':'a4'),orientation:'portrait'}}).from(el).outputPdf('blob')}
 const shNm=()=>fnm(docName())+(shFmt=='png'?'.png':'.pdf');
 function shMsg(t){const n=$('#shn');if(n)n.textContent=t}
 async function shMake(){toast('Preparing the '+(shFmt=='png'?'image':'PDF'));try{return await shBlob()}catch(e){toast('The file could not be made here');return null}}
@@ -3535,6 +3542,17 @@ ${attC}
 <div class="hm-col">${hc('cash','Cash and bank',cashH)}${lowH}${hc('rep','Reports',`<div class="hm-rp">${[['Profit and loss','pnl'],['Day book','daybook'],['Sales','sales'],['Stock','stock'],['Party outstanding','partyout'],['Balance sheet','bs']].map(([l,k])=>`<button onclick="rid='${k}';go('rpt')">${l}</button>`).join('')}<button onclick="go('reports')">GST reports</button><button onclick="go('rpts')">All reports</button></div>`)}</div></div>
 ${hc('all','All features',tileGrid())}</div>`};
 tabSync();
+/* ---- GST included or excluded, chosen on each item line ---- */
+calc=function(inv){const p=party(inv.party),inter=!!(p.state&&p.state!==db.biz.state);let sub=0,tax=0;
+const rows=inv.lines.map(l=>{const q=+l.qty||0,rt=+l.rate||0,d=(+l.disc||0)/100,gs=+l.gst||0,inc=l.inc=='in';let t,g,rate=rt;
+if(inc){const gross=q*rt*(1-d);t=gross/(1+gs/100);g=gross-t;rate=rt/(1+gs/100)}else{t=q*rt-q*rt*d;g=t*gs/100}
+sub+=t;tax+=g;return{...l,rate,rateIn:rt,t,g}});
+const raw=sub+tax,total=Math.round(raw);return{rows,sub,tax,inter,rnd:total-raw,total}};
+const lines9=lines;lines=function(){lines9();document.querySelectorAll('#ln .ln').forEach((el,i)=>{const l=ed.lines[i];if(!l)return;const inc=l.inc=='in';
+const rl=el.querySelector('[data-k=rate]');if(rl){const lb=rl.closest('label');lb.firstChild.nodeValue=(ty(ed)=='PUR'?'Purchase rate':'Rate')+' ₹ ('+(inc?'GST included':'before GST')+')';lb.title=inc?'Price of one unit with GST already inside it. The app works out the GST part for you.':'Price of one unit before GST is added. GST is added on top.'}
+const gl=el.querySelector('[data-k=gst]');if(gl&&!el.querySelector('[data-k=inc]')){gl.closest('label').insertAdjacentHTML('afterend',`<label class="lb" title="Choose whether the price you typed already has GST inside it">Price type<select data-i="${i}" data-k="inc"><option value="ex"${inc?'':' selected'}>Excl. GST</option><option value="in"${inc?' selected':''}>Incl. GST</option></select></label>`)}
+const am=el.querySelector('.lb [id^=a]');if(am)am.closest('.lb').title='Quantity x rate, less discount, with GST '+(inc?'already inside the price':'added on top')})};
+const bindEdit9=bindEdit;bindEdit=function(){bindEdit9();const L=$('#ln');if(L)L.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.k=='inc'){lines();tot()}})};
 
 try{const h=self.claude&&self.claude.hot;if(h&&h.snapshot)h.snapshot(()=>({view,cur,lt,ed}))}catch(e){}
 /* ---- online sync card in Settings + Team page (standalone app only) ---- */
