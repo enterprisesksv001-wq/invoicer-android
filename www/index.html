@@ -2950,7 +2950,7 @@ if(info.st=='out'){if(!skip)loginPage('in');return null}
 if(info.st!='ok'){if(!skip)gate(info);return null}
 const mk=localStorage.getItem('invoicer-org');if(mk&&mk!==info.org){SB.wipe();localStorage.setItem('invoicer-org',info.org);location.reload();return null}if(!mk)localStorage.setItem('invoicer-org',info.org);
 if(n=='db'){SB.set('syncing');return db}
-if(n=='user')return{me:async()=>({name:info.name||info.email}),can:async()=>true,canEdit:async()=>info.role=='admin'};return null}}
+if(n=='user')return{me:async()=>({name:info.name||info.email}),can:async()=>true,canEdit:async()=>info.role=='admin'||info.role=='owner'};return null}}
 })();
 </script></head>
 <body>
